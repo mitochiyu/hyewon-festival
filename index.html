@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#542b3a">
+  <title>목련제 | 혜원여자고등학교 축제 안내</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="목련제 홈">
+      <span class="brand-mark">木</span>
+      <span><strong>목련제</strong><small>HYEWON FESTIVAL</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#booths">부스 안내</a>
+      <a href="#stage">장기자랑</a>
+      <a href="#meal">급식 안내</a>
+      <a href="#info">축제 정보</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <p class="eyebrow">HYEWON GIRLS' HIGH SCHOOL</p>
+        <p class="hero-year">SCHOOL FESTIVAL</p>
+        <h1>목련제</h1>
+        <p class="hero-copy">우리의 하루가 축제가 되는 날</p>
+        <a class="primary-button" href="#booths">축제 둘러보기 <span>→</span></a>
+      </div>
+      <div class="hero-flower" aria-hidden="true">✿</div>
+    </section>
+
+    <section class="intro section-wrap" id="info">
+      <p class="section-kicker">WELCOME TO MOKRYEONJE</p>
+      <h2>혜원여자고등학교 목련제</h2>
+      <p class="intro-text">동아리 부스부터 무대 공연, 축제 당일 급식까지.<br>목련제를 더 즐겁게 즐길 수 있도록 필요한 정보를 모았어요.</p>
+      <div class="info-chips">
+        <span>📍 혜원여자고등학교</span>
+        <span>📅 축제 날짜: 추후 안내</span>
+      </div>
+    </section>
+
+    <section class="section-wrap" id="booths">
+      <div class="section-heading">
+        <div><p class="section-kicker">EXPLORE</p><h2>동아리 부스 안내</h2></div>
+        <p>지도에서 부스를 선택하면<br>자세한 정보를 확인할 수 있어요.</p>
+      </div>
+      <div class="map-layout">
+        <div class="gym-map" aria-label="체육관 부스 배치도">
+          <div class="map-label">체육관 배치도 <span>※ 실제 배치에 맞게 수정해 주세요</span></div>
+          <div class="map-stage">무 대</div>
+          <div class="booth-grid" id="boothGrid"></div>
+          <div class="map-entrance">출입구</div>
+        </div>
+        <aside class="booth-side">
+          <h3>부스 목록</h3>
+          <p>궁금한 부스를 눌러 봐!</p>
+          <div id="boothList" class="booth-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-tint" id="stage">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div><p class="section-kicker">ON THE STAGE</p><h2>장기자랑</h2></div>
+          <p>목련제를 빛낼 공연을<br>순서대로 확인해 보세요.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>순서</th><th>팀 / 참가자</th><th>공연곡</th><th>비고</th></tr></thead>
+            <tbody id="performanceTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap" id="meal">
+      <div class="section-heading">
+        <div><p class="section-kicker">TODAY'S MENU</p><h2>축제 급식 안내</h2></div>
+        <p>축제 당일 식단을<br>미리 확인해 보세요.</p>
+      </div>
+      <div class="meal-card">
+        <div class="meal-date"><span>FESTIVAL LUNCH</span><strong id="mealDate">축제 당일</strong></div>
+        <ul id="mealList" class="meal-list"></ul>
+        <p class="allergy-note" id="allergyNote">알레르기 정보는 학교에서 제공한 공식 식단표를 확인해 주세요.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">목련제 <span>·</span> 혜원여자고등학교</div>
+    <p>본 사이트는 축제 안내를 위한 페이지입니다.</p>
+    <p class="footer-small">© 2026 HYEWON MOKRYEONJE</p>
+  </footer>
+
+  <div class="modal-backdrop" id="boothModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="닫기">×</button>
+      <p class="section-kicker">CLUB BOOTH</p>
+      <h2 id="modalTitle"></h2>
+      <p class="modal-club" id="modalClub"></p>
+      <div class="poster-placeholder" id="modalPoster">POSTER</div>
+      <h3>운영 프로그램</h3>
+      <p id="modalProgram"></p>
+      <p class="modal-meta" id="modalMeta"></p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
