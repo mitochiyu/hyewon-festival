@@ -6,12 +6,26 @@
 */
 
 const BOOTHS = [
-  { id: 1, name: "체험 부스 A", club: "동아리명 입력", program: "운영 프로그램을 입력해 주세요.", location: "체육관 왼쪽 앞", time: "운영 시간 추후 안내" },
-  { id: 2, name: "체험 부스 B", club: "동아리명 입력", program: "운영 프로그램을 입력해 주세요.", location: "체육관 중앙 앞", time: "운영 시간 추후 안내" },
-  { id: 3, name: "체험 부스 C", club: "동아리명 입력", program: "운영 프로그램을 입력해 주세요.", location: "체육관 오른쪽 앞", time: "운영 시간 추후 안내" },
-  { id: 4, name: "체험 부스 D", club: "동아리명 입력", program: "운영 프로그램을 입력해 주세요.", location: "체육관 왼쪽 중앙", time: "운영 시간 추후 안내" },
-  { id: 5, name: "체험 부스 E", club: "동아리명 입력", program: "운영 프로그램을 입력해 주세요.", location: "체육관 중앙", time: "운영 시간 추후 안내" },
-  { id: 6, name: "체험 부스 F", club: "동아리명 입력", program: "운영 프로그램을 입력해 주세요.", location: "체육관 오른쪽 중앙", time: "운영 시간 추후 안내" }
+  { id: 1, name: "배드민턴 A반", club: "배드민턴 A반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 왼쪽", time: "운영 시간 추후 안내" },
+  { id: 2, name: "배드민턴 B반", club: "배드민턴 B반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 오른쪽", time: "운영 시간 추후 안내" },
+  { id: 3, name: "무대앞 중앙*", club: "무대앞 중앙*", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대앞 중앙", time: "운영 시간 추후 안내" },
+
+  { id: 4, name: "시네마토크반", club: "시네마토크반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌1", time: "운영 시간 추후 안내" },
+  { id: 5, name: "수학탐구반", club: "수학탐구반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌2", time: "운영 시간 추후 안내" },
+  { id: 6, name: "사람심리연구반", club: "사람심리연구반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌3", time: "운영 시간 추후 안내" },
+  { id: 7, name: "화생방", club: "화생방", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌4", time: "운영 시간 추후 안내" },
+  { id: 8, name: "교지편집반", club: "교지편집반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌5", time: "운영 시간 추후 안내" },
+  { id: 9, name: "경영동아리 윤슬", club: "경영동아리 윤슬", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌6", time: "운영 시간 추후 안내" },
+  { id: 10, name: "문헌정보반_미서당", club: "문헌정보반_미서당", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌7", time: "운영 시간 추후 안내" },
+  { id: 11, name: "보드게임제작반", club: "보드게임제작반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌8", time: "운영 시간 추후 안내" },
+
+  { id: 12, name: "메이킹디콘", club: "메이킹디콘", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우1", time: "운영 시간 추후 안내" },
+  { id: 13, name: "맛있는생활과학반", club: "맛있는생활과학반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우2", time: "운영 시간 추후 안내" },
+  { id: 14, name: "과학잡지반", club: "과학잡지반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우3", time: "운영 시간 추후 안내" },
+  { id: 15, name: "인간행동과 심리", club: "인간행동과 심리", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우4", time: "운영 시간 추후 안내" },
+  { id: 16, name: "건강탐구반", club: "건강탐구반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우5", time: "운영 시간 추후 안내" },
+  { id: 17, name: "자연사랑반", club: "자연사랑반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우6", time: "운영 시간 추후 안내" },
+  { id: 18, name: "학부모회", club: "학부모회", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우7", time: "운영 시간 추후 안내" }
 ];
 
 const PERFORMANCES = [
