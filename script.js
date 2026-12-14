@@ -1,31 +1,32 @@
 /*
   목련제 사이트 데이터 수정 안내
   아래 BOOTHS, PERFORMANCES, MEAL_DATA만 바꾸면 화면 내용이 자동으로 바뀝니다.
-  포스터 이미지는 poster: "images/club-poster.jpg"처럼 경로를 넣고,
-  images 폴더에 파일을 넣은 뒤 모달 이미지 표시 기능을 추가할 수 있습니다.
 */
 
 const BOOTHS = [
-  { id: 1, name: "배드민턴 A반", club: "배드민턴 A반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 왼쪽", time: "운영 시간 추후 안내" },
-  { id: 2, name: "배드민턴 B반", club: "배드민턴 B반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 오른쪽", time: "운영 시간 추후 안내" },
-  { id: 3, name: "무대앞 중앙*", club: "무대앞 중앙*", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대앞 중앙", time: "운영 시간 추후 안내" },
+  // 무대 바로 아래
+  { id: 1, zone: "stage-left",  name: "배드민턴 A반",      club: "체육관 무대 왼쪽", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 왼쪽", time: "운영 시간 추후 안내" },
+  { id: 2, zone: "stage-right", name: "배드민턴 B반",      club: "체육관 무대 오른쪽", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 오른쪽", time: "운영 시간 추후 안내" },
+  { id: 3, zone: "center",      name: "무대앞 중앙*",     club: "체육관 무대앞 중앙", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대앞 중앙", time: "운영 시간 추후 안내" },
 
-  { id: 4, name: "시네마토크반", club: "시네마토크반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌1", time: "운영 시간 추후 안내" },
-  { id: 5, name: "수학탐구반", club: "수학탐구반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌2", time: "운영 시간 추후 안내" },
-  { id: 6, name: "사람심리연구반", club: "사람심리연구반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌3", time: "운영 시간 추후 안내" },
-  { id: 7, name: "화생방", club: "화생방", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌4", time: "운영 시간 추후 안내" },
-  { id: 8, name: "교지편집반", club: "교지편집반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌5", time: "운영 시간 추후 안내" },
-  { id: 9, name: "경영동아리 윤슬", club: "경영동아리 윤슬", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌6", time: "운영 시간 추후 안내" },
-  { id: 10, name: "문헌정보반_미서당", club: "문헌정보반_미서당", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌7", time: "운영 시간 추후 안내" },
-  { id: 11, name: "보드게임제작반", club: "보드게임제작반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌8", time: "운영 시간 추후 안내" },
+  // 강당 좌1 ~ 좌8 (왼쪽 세로줄)
+  { id: 4,  zone: "left", name: "시네마토크반",      club: "강당 좌1", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌1", time: "운영 시간 추후 안내" },
+  { id: 5,  zone: "left", name: "수학탐구반",        club: "강당 좌2", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌2", time: "운영 시간 추후 안내" },
+  { id: 6,  zone: "left", name: "사람심리연구반",    club: "강당 좌3", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌3", time: "운영 시간 추후 안내" },
+  { id: 7,  zone: "left", name: "화생방",            club: "강당 좌4", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌4", time: "운영 시간 추후 안내" },
+  { id: 8,  zone: "left", name: "교지편집반",        club: "강당 좌5", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌5", time: "운영 시간 추후 안내" },
+  { id: 9,  zone: "left", name: "경영동아리 윤슬",   club: "강당 좌6", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌6", time: "운영 시간 추후 안내" },
+  { id: 10, zone: "left", name: "문헌정보반_미서당", club: "강당 좌7", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌7", time: "운영 시간 추후 안내" },
+  { id: 11, zone: "left", name: "보드게임제작반",    club: "강당 좌8", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌8", time: "운영 시간 추후 안내" },
 
-  { id: 12, name: "메이킹디콘", club: "메이킹디콘", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우1", time: "운영 시간 추후 안내" },
-  { id: 13, name: "맛있는생활과학반", club: "맛있는생활과학반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우2", time: "운영 시간 추후 안내" },
-  { id: 14, name: "과학잡지반", club: "과학잡지반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우3", time: "운영 시간 추후 안내" },
-  { id: 15, name: "인간행동과 심리", club: "인간행동과 심리", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우4", time: "운영 시간 추후 안내" },
-  { id: 16, name: "건강탐구반", club: "건강탐구반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우5", time: "운영 시간 추후 안내" },
-  { id: 17, name: "자연사랑반", club: "자연사랑반", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우6", time: "운영 시간 추후 안내" },
-  { id: 18, name: "학부모회", club: "학부모회", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우7", time: "운영 시간 추후 안내" }
+  // 강당 우1 ~ 우7 (오른쪽 세로줄)
+  { id: 12, zone: "right", name: "메이킹디콘",       club: "강당 우1", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우1", time: "운영 시간 추후 안내" },
+  { id: 13, zone: "right", name: "맛있는생활과학반", club: "강당 우2", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우2", time: "운영 시간 추후 안내" },
+  { id: 14, zone: "right", name: "과학잡지반",       club: "강당 우3", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우3", time: "운영 시간 추후 안내" },
+  { id: 15, zone: "right", name: "인간행동과 심리",  club: "강당 우4", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우4", time: "운영 시간 추후 안내" },
+  { id: 16, zone: "right", name: "건강탐구반",       club: "강당 우5", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우5", time: "운영 시간 추후 안내" },
+  { id: 17, zone: "right", name: "자연사랑반",       club: "강당 우6", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우6", time: "운영 시간 추후 안내" },
+  { id: 18, zone: "right", name: "학부모회",         club: "강당 우7", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우7", time: "운영 시간 추후 안내" }
 ];
 
 const PERFORMANCES = [
@@ -37,8 +38,8 @@ const PERFORMANCES = [
 
 const MEAL_DATA = {
   date: "12.18",
-  menu: ["불고기볶음밥", "꼬지어묵우동", "닭강정", "양상추샐러드&블루베리","반달단무지", "모구모구"],
-  allergy: "난류⁠(1) · 우유⁠(2) · 대두⁠(5) · 밀⁠(6) · 고등어⁠(7) · 새우⁠(9) · 토마토⁠(12) · 아황산류⁠(13) · 닭고기⁠(15) · 쇠고기⁠(16) · 조개류⁠(18)"
+  menu: ["불고기볶음밥", "꼬지어묵우동", "닭강정", "양상추샐러드&블루베리", "반달단무지", "모구모구"],
+  allergy: "난류(1) · 우유(2) · 대두(5) · 밀(6) · 고등어(7) · 새우(9) · 토마토(12) · 아황산류(13) · 닭고기(15) · 쇠고기(16) · 조개류(18)"
 };
 
 const boothGrid = document.querySelector("#boothGrid");
@@ -56,21 +57,53 @@ function openBooth(id) {
   document.querySelector("#modalClose").focus();
 }
 
-function renderBooths() {
-  BOOTHS.forEach(booth => {
-    const pin = document.createElement("button");
-    pin.className = "booth-pin";
-    pin.type = "button";
-    pin.innerHTML = `<strong>${booth.name}</strong><small>${booth.club}</small>`;
-    pin.addEventListener("click", () => openBooth(booth.id));
-    boothGrid.appendChild(pin);
+function createBoothPin(booth) {
+  const pin = document.createElement("button");
+  pin.className = "booth-pin";
+  pin.type = "button";
+  pin.innerHTML = `<strong>${booth.name}</strong><small>${booth.club}</small>`;
+  pin.addEventListener("click", () => openBooth(booth.id));
+  return pin;
+}
 
+function renderBooths() {
+  // 구역별 컨테이너 생성 (좌측 열 / 중앙 구역 / 우측 열)
+  const leftCol = document.createElement("div");
+  leftCol.className = "floor-col floor-left";
+
+  const centerCol = document.createElement("div");
+  centerCol.className = "floor-col floor-center";
+
+  const stageRow = document.createElement("div");
+  stageRow.className = "floor-stage-row";
+
+  const rightCol = document.createElement("div");
+  rightCol.className = "floor-col floor-right";
+
+  BOOTHS.forEach(booth => {
+    const pin = createBoothPin(booth);
+
+    if (booth.zone === "stage-left" || booth.zone === "stage-right") {
+      stageRow.appendChild(pin);
+    } else if (booth.zone === "center") {
+      pin.classList.add("center-pin");
+      centerCol.appendChild(pin);
+    } else if (booth.zone === "left") {
+      leftCol.appendChild(pin);
+    } else if (booth.zone === "right") {
+      rightCol.appendChild(pin);
+    }
+
+    // 오른쪽 부스 목록
     const item = document.createElement("button");
     item.type = "button";
     item.textContent = `${String(booth.id).padStart(2, "0")}  ${booth.name}`;
     item.addEventListener("click", () => openBooth(booth.id));
     boothList.appendChild(item);
   });
+
+  centerCol.prepend(stageRow);
+  boothGrid.append(leftCol, centerCol, rightCol);
 }
 
 function renderPerformances() {
