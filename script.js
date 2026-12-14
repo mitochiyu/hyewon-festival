@@ -4,10 +4,12 @@
 */
 
 const BOOTHS = [
-  // 무대 바로 아래
-  { id: 1, zone: "stage-left",  name: "배드민턴 A반",      club: "체육관 무대 왼쪽", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 왼쪽", time: "운영 시간 추후 안내" },
-  { id: 2, zone: "stage-right", name: "배드민턴 B반",      club: "체육관 무대 오른쪽", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 오른쪽", time: "운영 시간 추후 안내" },
-  { id: 3, zone: "center",      name: "무대앞 중앙*",     club: "체육관 무대앞 중앙", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대앞 중앙", time: "운영 시간 추후 안내" },
+  // 무대 위
+  { id: 1, zone: "stage", name: "배드민턴 A반", club: "무대 위 왼쪽", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 위 왼쪽", time: "운영 시간 추후 안내" },
+  { id: 2, zone: "stage", name: "배드민턴 B반", club: "무대 위 오른쪽", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 위 오른쪽", time: "운영 시간 추후 안내" },
+
+  // 무대앞 중앙
+  { id: 3, zone: "center", name: "무대앞 중앙*", club: "체육관 무대앞 중앙", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대앞 중앙", time: "운영 시간 추후 안내" },
 
   // 강당 좌1 ~ 좌8 (왼쪽 세로줄)
   { id: 4,  zone: "left", name: "시네마토크반",      club: "강당 좌1", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌1", time: "운영 시간 추후 안내" },
@@ -42,6 +44,7 @@ const MEAL_DATA = {
   allergy: "난류(1) · 우유(2) · 대두(5) · 밀(6) · 고등어(7) · 새우(9) · 토마토(12) · 아황산류(13) · 닭고기(15) · 쇠고기(16) · 조개류(18)"
 };
 
+const stageBooths = document.querySelector("#stageBooths");
 const boothGrid = document.querySelector("#boothGrid");
 const boothList = document.querySelector("#boothList");
 const modal = document.querySelector("#boothModal");
@@ -67,15 +70,11 @@ function createBoothPin(booth) {
 }
 
 function renderBooths() {
-  // 구역별 컨테이너 생성 (좌측 열 / 중앙 구역 / 우측 열)
   const leftCol = document.createElement("div");
   leftCol.className = "floor-col floor-left";
 
   const centerCol = document.createElement("div");
   centerCol.className = "floor-col floor-center";
-
-  const stageRow = document.createElement("div");
-  stageRow.className = "floor-stage-row";
 
   const rightCol = document.createElement("div");
   rightCol.className = "floor-col floor-right";
@@ -83,8 +82,8 @@ function renderBooths() {
   BOOTHS.forEach(booth => {
     const pin = createBoothPin(booth);
 
-    if (booth.zone === "stage-left" || booth.zone === "stage-right") {
-      stageRow.appendChild(pin);
+    if (booth.zone === "stage") {
+      stageBooths.appendChild(pin);
     } else if (booth.zone === "center") {
       pin.classList.add("center-pin");
       centerCol.appendChild(pin);
@@ -94,7 +93,6 @@ function renderBooths() {
       rightCol.appendChild(pin);
     }
 
-    // 오른쪽 부스 목록
     const item = document.createElement("button");
     item.type = "button";
     item.textContent = `${String(booth.id).padStart(2, "0")}  ${booth.name}`;
@@ -102,7 +100,6 @@ function renderBooths() {
     boothList.appendChild(item);
   });
 
-  centerCol.prepend(stageRow);
   boothGrid.append(leftCol, centerCol, rightCol);
 }
 
