@@ -177,22 +177,25 @@ footer .footer-small { margin-top: 15px; font: 9px 'Playfair Display', serif; le
     grid-template-columns: 1fr;
   }
 }
-/* 무대앞 중앙 세로 길이 늘리기 */
+/* 무대앞 중앙 세로 길이 꽉 채우기 */
+.booth-floorplan {
+  align-items: stretch;
+}
+
 .floor-center {
   display: flex;
   flex-direction: column;
-  height: 100%;
 }
 
 .booth-floorplan .center-pin {
   flex: 1;
-  min-height: 360px;
+  min-height: 440px;
   margin-top: 8px;
 }
 
 @media (max-width: 700px) {
-  .floor-center {
-    height: auto;
+  .booth-floorplan {
+    align-items: start;
   }
   .booth-floorplan .center-pin {
     flex: none;
