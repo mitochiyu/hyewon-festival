@@ -177,3 +177,25 @@ footer .footer-small { margin-top: 15px; font: 9px 'Playfair Display', serif; le
     grid-template-columns: 1fr;
   }
 }
+/* 무대앞 중앙 세로 길이 늘리기 */
+.floor-center {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.booth-floorplan .center-pin {
+  flex: 1;
+  min-height: 360px;
+  margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+  .floor-center {
+    height: auto;
+  }
+  .booth-floorplan .center-pin {
+    flex: none;
+    min-height: 120px;
+  }
+}
