@@ -269,8 +269,9 @@ footer .footer-small { margin-top: 15px; font: 9px 'Playfair Display', serif; le
 }
 /* 메인 화면 제작 크레딧 */
 .hero-credit {
-  margin: 22px 0 0;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  color: rgba(241, 228, 220, 0.72);
+  margin: 26px 0 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: rgba(232, 213, 197, 0.75);
 }
