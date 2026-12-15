@@ -20,7 +20,31 @@ const BOOTHS = [
   { id: 11, zone: "left", name: "보드게임제작반",    club: "강당 좌8", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌8", time: "운영 시간 추후 안내" },
 
   // 강당 우1 ~ 우7 (오른쪽 세로줄)
-  { id: 12, zone: "right", name: "메이킹디콘",       club: "강당 우1", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우1", time: "운영 시간 추후 안내" },
+  {
+    id: 12,
+    zone: "right",
+    name: "메이킹디콘",
+    club: "강당 우1",
+    program: "자율주행 및 로봇 팀 체험 부스",
+    location: "체육관 강당 우1",
+    time: "1부 선착순 예약 / 2부 현장대기",
+    teams: [
+      {
+        category: "자율주행 팀",
+        title: "라인·경로 주행 & 센서 제어",
+        desc: "무대앞 중앙 타원형 트랙 위에서 주행 시연 및 체험 진행"
+      },
+      {
+        category: "로봇 팀",
+        title: "로봇 메카니즘 & 동작 제어",
+        desc: "로봇 구동 시연 및 현장 조작 체험 진행"
+      }
+    ],
+    notice: {
+      part1: "1부 · 선착순 예약 10명 (이름, 학번, 전화번호 작성)",
+      part2: "2부 · 별도 예약 없이 현장대기 순으로 체험 진행"
+    }
+  },
   { id: 13, zone: "right", name: "맛있는생활과학반", club: "강당 우2", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우2", time: "운영 시간 추후 안내" },
   { id: 14, zone: "right", name: "과학잡지반",       club: "강당 우3", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우3", time: "운영 시간 추후 안내" },
   { id: 15, zone: "right", name: "인간행동과 심리",  club: "강당 우4", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우4", time: "운영 시간 추후 안내" },
@@ -30,17 +54,17 @@ const BOOTHS = [
 ];
 
 const PERFORMANCES = [
-  { order: 1, team: "텐텐 (10)", song: "오늘부터 우리는, cheer up, gentle man", note: "댄스" },
-  { order: 2, team: "부캉이 (1)", song: "시차", note: "노래" },
-  { order: 3, team: "혜원걸스 (2)", song: "sun kiss, 으르렁", note: "댄스" },
-  { order: 4, team: "유서깊은사이 (2)", song: "anymotion, 퀸덤", note: "댄스" },
-  { order: 5, team: "절대영도 (5)", song: "Antifreeze", note: "밴드" },
-  { order: 6, team: "예똥이 (1)", song: "개화", note: "노래" },
-  { order: 7, team: "고배김아 (4)", song: "레모네이드, igloo", note: "댄스" },
-  { order: 8, team: "1학년 김예원 황혜린 (2)", song: "SaWaDiKa, Rude boy remix", note: "댄스" },
-  { order: 9, team: "용담희 윤효빈 (2)", song: "big poppa, tick tock", note: "댄스" },
-  { order: 10, team: "신성현 (1)", song: "like jennie", note: "댄스" },
-  { order: 11, team: "102 (2)", song: "10 minutes, nobody knows", note: "댄스" }
+  { order: 1,  team: "텐텐 (10)",               song: "오늘부터 우리는, cheer up, gentle man", note: "댄스" },
+  { order: 2,  team: "부캉이 (1)",              song: "시차",                                note: "노래" },
+  { order: 3,  team: "혜원걸스 (2)",            song: "sun kiss, 으르렁",                    note: "댄스" },
+  { order: 4,  team: "유서깊은사이 (2)",        song: "anymotion, 퀸덤",                     note: "댄스" },
+  { order: 5,  team: "절대영도 (5)",            song: "Antifreeze",                          note: "밴드" },
+  { order: 6,  team: "예똥이 (1)",              song: "개화",                                note: "노래" },
+  { order: 7,  team: "고배김아 (4)",            song: "레모네이드, igloo",                   note: "댄스" },
+  { order: 8,  team: "1학년 김예원 황혜린 (2)", song: "SaWaDiKa, Rude boy remix",           note: "댄스" },
+  { order: 9,  team: "용담희 윤효빈 (2)",       song: "big poppa, tick tock",                note: "댄스" },
+  { order: 10, team: "신성현 (1)",              song: "like jennie",                         note: "댄스" },
+  { order: 11, team: "102 (2)",                 song: "10 minutes, nobody knows",            note: "댄스" }
 ];
 
 const MEAL_DATA = {
@@ -60,6 +84,47 @@ function openBooth(id) {
   document.querySelector("#modalClub").textContent = booth.club;
   document.querySelector("#modalProgram").textContent = booth.program;
   document.querySelector("#modalMeta").textContent = `${booth.location} · ${booth.time}`;
+
+  const modalBody = modal.querySelector(".modal-body") || modal.querySelector(".modal-content");
+  const existingExtra = modal.querySelector("#makingDeconExtra");
+  if (existingExtra) existingExtra.remove();
+
+  if (Array.isArray(booth.teams) && booth.teams.length > 0 && modalBody) {
+    const extraWrap = document.createElement("div");
+    extraWrap.id = "makingDeconExtra";
+    extraWrap.className = "making-decon-modal-extra";
+
+    const teamGrid = document.createElement("div");
+    teamGrid.className = "making-decon-teams";
+    booth.teams.forEach(team => {
+      const card = document.createElement("div");
+      card.className = "making-decon-team-card";
+      card.innerHTML = `
+        <span class="team-badge">${team.category}</span>
+        <strong>${team.title}</strong>
+        <p>${team.desc}</p>
+      `;
+      teamGrid.appendChild(card);
+    });
+
+    extraWrap.appendChild(teamGrid);
+
+    if (booth.notice) {
+      const noticeBox = document.createElement("div");
+      noticeBox.className = "making-decon-notice";
+      noticeBox.innerHTML = `
+        <div class="notice-title">체험 참여 안내</div>
+        <ul>
+          <li><strong>[1부]</strong> ${booth.notice.part1.replace("1부 · ", "")}</li>
+          <li><strong>[2부]</strong> ${booth.notice.part2.replace("2부 · ", "")}</li>
+        </ul>
+      `;
+      extraWrap.appendChild(noticeBox);
+    }
+
+    modalBody.appendChild(extraWrap);
+  }
+
   modal.hidden = false;
   document.querySelector("#modalClose").focus();
 }
@@ -68,7 +133,27 @@ function createBoothPin(booth) {
   const pin = document.createElement("button");
   pin.className = "booth-pin";
   pin.type = "button";
-  pin.innerHTML = `<strong>${booth.name}</strong><small>${booth.club}</small>`;
+
+  if (booth.id === 12) {
+    pin.classList.add("booth-pin--makingdecon");
+  }
+
+  if (booth.zone === "center") {
+    pin.innerHTML = `
+      <div class="center-track-visual" aria-hidden="true">
+        <div class="center-track-ring">
+          <div class="center-track-inner">
+            <strong>${booth.name}</strong>
+            <small>${booth.club}</small>
+            <span class="track-tag">자율주행 트랙</span>
+          </div>
+        </div>
+      </div>
+    `;
+  } else {
+    pin.innerHTML = `<strong>${booth.name}</strong><small>${booth.club}</small>`;
+  }
+
   pin.addEventListener("click", () => openBooth(booth.id));
   return pin;
 }
@@ -86,6 +171,8 @@ function renderBooths() {
   const rightCol = document.createElement("div");
   rightCol.className = "floor-col floor-right";
 
+  boothList.innerHTML = "";
+
   BOOTHS.forEach(booth => {
     const pin = createBoothPin(booth);
 
@@ -102,17 +189,22 @@ function renderBooths() {
 
     const item = document.createElement("button");
     item.type = "button";
+    if (booth.id === 12) {
+      item.classList.add("booth-list-item--makingdecon");
+    }
     item.textContent = `${String(booth.id).padStart(2, "0")}  ${booth.name}`;
     item.addEventListener("click", () => openBooth(booth.id));
     boothList.appendChild(item);
   });
 
   centerCol.prepend(stageRow);
+  boothGrid.innerHTML = "";
   boothGrid.append(leftCol, centerCol, rightCol);
 }
 
 function renderPerformances() {
   const tbody = document.querySelector("#performanceTable");
+  tbody.innerHTML = "";
   PERFORMANCES.forEach(item => {
     const row = document.createElement("tr");
     [item.order, item.team, item.song, item.note].forEach(value => {
@@ -127,6 +219,7 @@ function renderPerformances() {
 function renderMeal() {
   document.querySelector("#mealDate").textContent = MEAL_DATA.date;
   const list = document.querySelector("#mealList");
+  list.innerHTML = "";
   MEAL_DATA.menu.forEach(food => {
     const item = document.createElement("li");
     item.textContent = food;
