@@ -141,24 +141,22 @@ function createBoothPin(booth) {
   if (booth.zone === "center") {
     pin.innerHTML = `
       <div class="center-track-visual" aria-hidden="true">
-        <div class="center-track-stage-hint">▲ 무대 방향</div>
         <div class="center-track-oval">
           <span class="track-pt pt-start">시작</span>
           <span class="track-pt pt-gift">선물던지기</span>
-          <span class="track-pt pt-monitor">모니터링+간식</span>
           <span class="track-pt pt-crosswalk">횡단보도</span>
           <span class="track-pt pt-quiz">인물퀴즈</span>
           <span class="track-pt pt-dart">다트</span>
           <div class="center-track-core">
             <span class="track-tree">🎄</span>
             <strong>${booth.name}</strong>
-            <small>${booth.club}</small>
           </div>
         </div>
       </div>
     `;
   } else {
-    pin.innerHTML = `<strong>${booth.name}</strong><small>${booth.club}</small>`;
+    const clubHtml = booth.club ? `<small>${booth.club}</small>` : "";
+    pin.innerHTML = `<strong>${booth.name}</strong>${clubHtml}`;
   }
 
   pin.addEventListener("click", () => openBooth(booth.id));
