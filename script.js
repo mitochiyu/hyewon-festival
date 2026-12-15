@@ -30,10 +30,17 @@ const BOOTHS = [
 ];
 
 const PERFORMANCES = [
-  { order: 1, team: "참가 팀 입력", song: "공연곡 입력", note: "예정" },
-  { order: 2, team: "참가 팀 입력", song: "공연곡 입력", note: "예정" },
-  { order: 3, team: "참가 팀 입력", song: "공연곡 입력", note: "예정" },
-  { order: 4, team: "참가 팀 입력", song: "공연곡 입력", note: "예정" }
+  { order: 1, team: "고배김아 (4)", song: "레모네이드, igloo", note: "댄스" },
+  { order: 2, team: "부캉이 (1)", song: "시차", note: "노래" },
+  { order: 3, team: "신성현 (1)", song: "like jennie", note: "댄스" },
+  { order: 4, team: "예똥이 (1)", song: "개화", note: "노래" },
+  { order: 5, team: "용담희 윤효빈 (2)", song: "big poppa, tick tock", note: "댄스" },
+  { order: 6, team: "유서깊은사이 (2)", song: "anymotion, 퀸덤", note: "댄스" },
+  { order: 7, team: "절대영도 (5)", song: "Antifreeze", note: "밴드" },
+  { order: 8, team: "텐텐 (10)", song: "오늘부터 우리는, cheer up, gentle man", note: "댄스" },
+  { order: 9, team: "혜원걸스 (2)", song: "sun kiss, 으르렁", note: "댄스" },
+  { order: 10, team: "102 (2)", song: "10 minutes, nobody knows", note: "댄스" },
+  { order: 11, team: "1학년김예원황혜린 (2)", song: "SaWaDiKa, Rude boy remix", note: "댄스" }
 ];
 
 const MEAL_DATA = {
