@@ -275,3 +275,182 @@ footer .footer-small { margin-top: 15px; font: 9px 'Playfair Display', serif; le
   letter-spacing: 0.14em;
   color: rgba(232, 213, 197, 0.75);
 }
+/* 메이킹디콘 전용 부스 강조 */
+.booth-floorplan .booth-pin--makingdecon {
+  background: linear-gradient(135deg, #fff8f2 0%, #f6e3d4 100%);
+  border: 1.5px solid #8c3b4a;
+  box-shadow: 0 4px 12px rgba(92, 28, 42, 0.14);
+}
+
+.booth-floorplan .booth-pin--makingdecon strong {
+  color: #5c1c2a;
+}
+
+.booth-list button.booth-list-item--makingdecon {
+  border-color: #8c3b4a;
+  background: #fdf4ed;
+  color: #5c1c2a;
+  font-weight: 700;
+}
+
+/* 배치도 '무대앞 중앙*' 내부 타원형 트랙 묘사 */
+.booth-floorplan .center-pin {
+  padding: 14px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.center-track-visual {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.center-track-ring {
+  width: 100%;
+  max-width: 168px;
+  height: 100%;
+  min-height: 290px;
+  border-radius: 999px;
+  border: 6px dashed #8c3b4a;
+  background: rgba(140, 59, 74, 0.05);
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.center-track-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  border: 1.5px solid rgba(140, 59, 74, 0.35);
+  background: #fffdfb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 6px;
+  box-sizing: border-box;
+  gap: 4px;
+}
+
+.center-track-inner .track-tag {
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #6b2333;
+  background: #f2dfd6;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* 모달 내부: 자율주행/로봇 팀 + 1·2부 참여 안내 */
+.making-decon-modal-extra {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.making-decon-teams {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.making-decon-team-card {
+  border: 1px solid #e3d2c6;
+  background: #fcf8f5;
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.making-decon-team-card .team-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #6b2333;
+  background: #f2dfd6;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.making-decon-team-card strong {
+  display: block;
+  font-size: 13px;
+  color: #261b1e;
+  margin-bottom: 4px;
+}
+
+.making-decon-team-card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #5a4b4f;
+}
+
+.making-decon-notice {
+  background: #f7ebe3;
+  border: 1px solid #dec3b4;
+  border-radius: 10px;
+  padding: 11px 13px;
+  text-align: left;
+}
+
+.making-decon-notice .notice-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #5c1c2a;
+  margin-bottom: 6px;
+}
+
+.making-decon-notice ul {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.making-decon-notice li {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #3a2c30;
+}
+
+.making-decon-notice li strong {
+  color: #6b2333;
+}
+
+@media (max-width: 700px) {
+  .booth-floorplan .center-pin {
+    padding: 8px 4px;
+  }
+
+  .center-track-ring {
+    max-width: 112px;
+    min-height: 200px;
+    border-width: 4px;
+    padding: 4px;
+  }
+
+  .center-track-inner {
+    padding: 8px 3px;
+  }
+
+  .center-track-inner .track-tag {
+    font-size: 8.5px;
+    padding: 2px 5px;
+  }
+
+  .making-decon-teams {
+    grid-template-columns: 1fr;
+  }
+}
