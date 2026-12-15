@@ -202,3 +202,68 @@ footer .footer-small { margin-top: 15px; font: 9px 'Playfair Display', serif; le
     min-height: 120px;
   }
 }
+/* 휴대폰(700px 이하) 부스 배치도 및 부스 리스트 보정 */
+@media (max-width: 700px) {
+  .booth-floorplan {
+    grid-template-columns: 1fr 1.1fr 1fr;
+    gap: 6px;
+    align-items: stretch;
+    padding-bottom: 36px;
+  }
+
+  .floor-col {
+    gap: 6px;
+  }
+
+  .booth-floorplan .booth-pin {
+    min-height: 58px;
+    padding: 7px 4px;
+  }
+
+  .booth-floorplan .booth-pin strong {
+    font-size: 10.5px;
+    line-height: 1.25;
+    word-break: keep-all;
+  }
+
+  .booth-floorplan .booth-pin small {
+    font-size: 9px;
+    margin-top: 2px;
+  }
+
+  .booth-floorplan .center-pin {
+    flex: 1;
+    min-height: 220px;
+    margin-top: 0;
+  }
+
+  .map-bottom-bar {
+    grid-template-columns: 1fr 1.1fr 1fr;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .map-facility {
+    padding: 8px 4px;
+    font-size: 10px;
+    word-break: keep-all;
+  }
+
+  .booth-side {
+    padding: 16px;
+  }
+
+  .booth-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  .booth-list button {
+    padding: 9px 8px;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
