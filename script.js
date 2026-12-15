@@ -5,8 +5,8 @@
 
 const BOOTHS = [
   // 무대 바로 아래
-  { id: 1, zone: "stage-left",  name: "배드민턴 A반",      club: "체육관 무대 왼쪽", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 왼쪽", time: "운영 시간 추후 안내" },
-  { id: 2, zone: "stage-right", name: "배드민턴 B반",      club: "체육관 무대 오른쪽", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 오른쪽", time: "운영 시간 추후 안내" },
+  { id: 1, zone: "stage-left",  name: "배드민턴 A반",      club: "무대 좌", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 왼쪽", time: "운영 시간 추후 안내" },
+  { id: 2, zone: "stage-right", name: "배드민턴 B반",      club: "무대 우", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 오른쪽", time: "운영 시간 추후 안내" },
   { id: 3, zone: "center",      name: "무대앞 중앙*",     club: "체육관 무대앞 중앙", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대앞 중앙", time: "운영 시간 추후 안내" },
 
   // 강당 좌1 ~ 좌8 (왼쪽 세로줄)
