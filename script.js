@@ -156,7 +156,17 @@ function createBoothPin(booth) {
     `;
   } else {
     const clubHtml = booth.club ? `<small>${booth.club}</small>` : "";
-    pin.innerHTML = `<strong>${booth.name}</strong>${clubHtml}`;
+    const stickersHtml = booth.id === 12
+      ? `
+        <span class="decon-stickers" aria-hidden="true">
+          <i class="sticker sticker-tree">🎄</i>
+          <i class="sticker sticker-santa">🎅</i>
+          <i class="sticker sticker-car">🚙</i>
+          <i class="sticker sticker-bot">🤖</i>
+        </span>
+      `
+      : "";
+    pin.innerHTML = `${stickersHtml}<strong>${booth.name}</strong>${clubHtml}`;
   }
 
   pin.addEventListener("click", () => openBooth(booth.id));
