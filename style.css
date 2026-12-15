@@ -275,24 +275,94 @@ footer .footer-small { margin-top: 15px; font: 9px 'Playfair Display', serif; le
   letter-spacing: 0.14em;
   color: rgba(232, 213, 197, 0.75);
 }
-/* 메이킹디콘 전용 부스 강조 */
+/* 메이킹디콘 전용 부스 카드 꾸미기 */
 .booth-floorplan .booth-pin--makingdecon {
-  background: linear-gradient(135deg, #fff8f2 0%, #f6e3d4 100%);
-  border: 1.5px solid #8c3b4a;
-  box-shadow: 0 4px 12px rgba(92, 28, 42, 0.14);
+  position: relative;
+  overflow: visible;
+  background: linear-gradient(155deg, #fffaf6 0%, #f8e5d8 100%);
+  border: 1.8px solid #8c3b4a;
+  box-shadow: 0 6px 16px rgba(92, 28, 42, 0.14);
+}
+
+.booth-floorplan .booth-pin--makingdecon:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(92, 28, 42, 0.2);
 }
 
 .booth-floorplan .booth-pin--makingdecon strong {
   color: #5c1c2a;
 }
 
-.booth-list button.booth-list-item--makingdecon {
-  border-color: #8c3b4a;
-  background: #fdf4ed;
-  color: #5c1c2a;
-  font-weight: 700;
+.booth-floorplan .booth-pin--makingdecon small {
+  color: #7c3847;
+  font-weight: 600;
 }
 
+.decon-stickers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.decon-stickers .sticker {
+  position: absolute;
+  font-style: normal;
+  line-height: 1;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.14));
+}
+
+.decon-stickers .sticker-tree {
+  top: -11px;
+  right: -6px;
+  font-size: 18px;
+  transform: rotate(10deg);
+}
+
+.decon-stickers .sticker-santa {
+  bottom: -9px;
+  right: -7px;
+  font-size: 17px;
+}
+
+.decon-stickers .sticker-car {
+  bottom: -8px;
+  left: -8px;
+  font-size: 17px;
+  transform: rotate(-8deg);
+}
+
+.decon-stickers .sticker-bot {
+  top: -9px;
+  left: -6px;
+  font-size: 14px;
+  transform: rotate(-12deg);
+}
+
+@media (max-width: 700px) {
+  .decon-stickers .sticker-tree {
+    top: -9px;
+    right: -4px;
+    font-size: 15px;
+  }
+
+  .decon-stickers .sticker-santa {
+    bottom: -7px;
+    right: -5px;
+    font-size: 14px;
+  }
+
+  .decon-stickers .sticker-car {
+    bottom: -6px;
+    left: -6px;
+    font-size: 14px;
+  }
+
+  .decon-stickers .sticker-bot {
+    top: -7px;
+    left: -4px;
+    font-size: 12px;
+  }
+}
 /* 배치도 '무대앞 중앙*' 가로 형태 트랙 묘사 (위쪽 = 무대 방향) */
 .booth-floorplan .center-pin {
   padding: 12px 10px;
