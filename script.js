@@ -263,7 +263,7 @@ renderPerformances();
 renderMeal();
 
 // 메이킹디콘 1부 구글 시트 실시간 선착순 10명 예약 연동
-const APPS_SCRIPT_URL = "여기에_복사한_웹앱_URL_붙여넣기";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqzzdD3IcjJidgLf6HHJczsoXXLaucC0yOAQakSdaUX0OXwVDH-dG3buCkshXuwhRuzg/exec";
 
 const deconReserveForm = document.querySelector("#deconReserveForm");
 const reserveStatusText = document.querySelector("#reserveStatusText");
