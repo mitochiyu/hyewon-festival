@@ -1,17 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#542b3a">
-  <title>목련제 | 혜원여자고등학교 축제 안내</title>
+  <title>학교축제 | 혜원여자고등학교 축제 안내</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="목련제 홈">
+    <a class="brand" href="#home" aria-label="학교축제 홈">
       <span class="brand-mark">木</span>
-      <span><strong>목련제</strong><small>HYEWON FESTIVAL</small></span>
+      <span><strong>학교축제</strong><small>HYEWON FESTIVAL</small></span>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
     <nav class="main-nav" id="mainNav">
@@ -27,7 +28,7 @@
       <div class="hero-inner">
         <p class="eyebrow">HYEWON GIRLS' HIGH SCHOOL</p>
         <p class="hero-year">SCHOOL FESTIVAL</p>
-        <h1>목련제</h1>
+        <h1>학교축제</h1>
         <p class="hero-copy">우리의 하루가 축제가 되는 날</p>
         <a class="primary-button" href="#booths">축제 둘러보기 <span>→</span></a>
         <p class="hero-credit">제작 | 메이킹디콘 신유정 이초아</p>
@@ -36,9 +37,9 @@
     </section>
 
     <section class="intro section-wrap" id="info">
-      <p class="section-kicker">WELCOME TO MOKRYEONJE</p>
-      <h2>혜원여자고등학교 목련제</h2>
-      <p class="intro-text">동아리 부스부터 무대 공연, 축제 당일 급식까지.<br>목련제를 더 즐겁게 즐길 수 있도록 필요한 정보를 모았어요.</p>
+      <p class="section-kicker">WELCOME TO SCHOOL FESTIVAL</p>
+      <h2>혜원여자고등학교 학교축제</h2>
+      <p class="intro-text">동아리 부스부터 무대 공연, 축제 당일 급식까지.<br>축제를 더 즐겁게 즐길 수 있도록 필요한 정보를 모았어요.</p>
       <div class="info-chips">
         <span>📍 혜원여자고등학교</span>
         <span>📅 축제 날짜: 12월 18일</span>
@@ -47,12 +48,19 @@
 
     <section class="section-wrap" id="booths">
       <div class="section-heading">
-        <div><p class="section-kicker">EXPLORE</p><h2>동아리 부스 안내</h2></div>
+        <div>
+          <p class="section-kicker">EXPLORE</p>
+          <h2>동아리 부스 안내</h2>
+        </div>
         <p>지도에서 부스를 선택하면<br>자세한 정보를 확인할 수 있어요.</p>
       </div>
+
       <div class="map-layout">
         <div class="gym-map" aria-label="체육관 부스 배치도">
-          <div class="map-label">체육관 부스 배치도 <span>※ 전기배선 등 상황에 따라 위치가 변동될 수 있음</span></div>
+          <div class="map-label">
+            체육관 부스 배치도
+            <span>※ 전기배선 등 상황에 따라 위치가 변동될 수 있음</span>
+          </div>
           <div class="map-stage">무 대</div>
           <div class="booth-floorplan" id="boothGrid"></div>
           <div class="map-bottom-bar">
@@ -61,6 +69,7 @@
             <div class="map-facility">남자 화장실</div>
           </div>
         </div>
+
         <aside class="booth-side">
           <h3>부스 목록</h3>
           <p>궁금한 부스를 눌러 봐!</p>
@@ -69,16 +78,20 @@
       </div>
     </section>
 
-  
-
-  
     <section class="section-wrap" id="meal">
       <div class="section-heading">
-        <div><p class="section-kicker">TODAY'S MENU</p><h2>축제 급식 안내</h2></div>
+        <div>
+          <p class="section-kicker">TODAY'S MENU</p>
+          <h2>축제 급식 안내</h2>
+        </div>
         <p>축제 당일 식단을<br>미리 확인해 보세요.</p>
       </div>
+
       <div class="meal-card">
-        <div class="meal-date"><span>FESTIVAL LUNCH</span><strong id="mealDate">축제 당일</strong></div>
+        <div class="meal-date">
+          <span>FESTIVAL LUNCH</span>
+          <strong id="mealDate">축제 당일</strong>
+        </div>
         <ul id="mealList" class="meal-list"></ul>
         <p class="allergy-note" id="allergyNote">알레르기 정보는 학교에서 제공한 공식 식단표를 확인해 주세요.</p>
       </div>
@@ -87,12 +100,23 @@
     <section class="section-tint" id="stage">
       <div class="section-wrap">
         <div class="section-heading">
-          <div><p class="section-kicker">ON THE STAGE</p><h2>장기자랑</h2></div>
+          <div>
+            <p class="section-kicker">ON THE STAGE</p>
+            <h2>장기자랑</h2>
+          </div>
           <p>축제를 빛낼 공연을<br>순서대로 확인해 보세요.</p>
         </div>
+
         <div class="table-scroll">
           <table>
-            <thead><tr><th>순서</th><th>팀(인원)</th><th>공연곡</th><th>비고</th></tr></thead>
+            <thead>
+              <tr>
+                <th>순서</th>
+                <th>팀(인원)</th>
+                <th>공연곡</th>
+                <th>비고</th>
+              </tr>
+            </thead>
             <tbody id="performanceTable"></tbody>
           </table>
         </div>
@@ -109,20 +133,26 @@
   <div class="modal-backdrop" id="boothModal" hidden>
     <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="modal-close" id="modalClose" aria-label="닫기">×</button>
+
       <p class="section-kicker">CLUB BOOTH</p>
       <h2 id="modalTitle"></h2>
       <p class="modal-club" id="modalClub"></p>
       <div class="poster-placeholder" id="modalPoster">POSTER</div>
+
       <h3>운영 프로그램</h3>
       <p id="modalProgram"></p>
       <p class="modal-meta" id="modalMeta"></p>
 
-      <section id="decon-reservation" class="section decon-reserve-section">
+      <!-- 메이킹디콘 예약 영역 -->
+      <section id="decon-reservation" class="section decon-reserve-section" hidden>
         <div class="container">
           <div class="section-head decon-reserve-head">
             <p class="eyebrow">MAKING DECON · RESERVATION</p>
             <h2>메이킹디콘 1부 체험 예약</h2>
-            <p class="section-desc">학번, 이름, 전화번호를 입력해 1부 선착순(10명) 예약을 신청해 주세요.<br>2부는 별도 예약 없이 현장대기로 운영됩니다.</p>
+            <p class="section-desc">
+              학번, 이름, 전화번호를 입력해 1부 선착순(10명) 예약을 신청해 주세요.<br>
+              2부는 별도 예약 없이 현장대기로 운영됩니다.
+            </p>
           </div>
 
           <div class="reserve-card">
@@ -134,18 +164,22 @@
             <form id="deconReserveForm" class="reserve-form">
               <div class="form-row">
                 <label for="resStudentId">학번</label>
-                <input type="text" id="resStudentId" name="studentId" placeholder="예: 20512" required />
-              </div>
-              <div class="form-row">
-                <label for="resName">이름</label>
-                <input type="text" id="resName" name="name" placeholder="예: 이초아" required />
-              </div>
-              <div class="form-row">
-                <label for="resPhone">전화번호</label>
-                <input type="tel" id="resPhone" name="phone" placeholder="예: 010-1234-5678" required />
+                <input type="text" id="resStudentId" name="studentId" placeholder="예: 20512" required>
               </div>
 
-              <button type="submit" id="reserveSubmitBtn" class="reserve-submit-btn">1부 예약 신청하기</button>
+              <div class="form-row">
+                <label for="resName">이름</label>
+                <input type="text" id="resName" name="name" placeholder="예: 이초아" required>
+              </div>
+
+              <div class="form-row">
+                <label for="resPhone">전화번호</label>
+                <input type="tel" id="resPhone" name="phone" placeholder="예: 010-1234-5678" required>
+              </div>
+
+              <button type="submit" id="reserveSubmitBtn" class="reserve-submit-btn">
+                1부 예약 신청하기
+              </button>
             </form>
 
             <div id="reserveResult" class="reserve-result" hidden></div>
