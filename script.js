@@ -5,21 +5,21 @@
 
 const BOOTHS = [
   // 무대 바로 아래
-  { id: 1, zone: "stage-left",  name: "배드민턴 A반",      club: "무대 좌", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 왼쪽", time: "운영 시간 추후 안내" },
-  { id: 2, zone: "stage-right", name: "배드민턴 B반",      club: "무대 우", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 오른쪽", time: "운영 시간 추후 안내" },
-  { id: 3, zone: "center",      name: "무대앞 중앙*",      program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대앞 중앙", time: "운영 시간 추후 안내" },
+  { id: 1, zone: "stage-left", name: "배드민턴 A반", club: "무대 좌", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 왼쪽", time: "운영 시간 추후 안내" },
+  { id: 2, zone: "stage-right", name: "배드민턴 B반", club: "무대 우", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 오른쪽", time: "운영 시간 추후 안내" },
+  { id: 3, zone: "center", name: "무대앞 중앙*", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대앞 중앙", time: "운영 시간 추후 안내" },
 
-  // 강당 좌1 ~ 좌8 (왼쪽 세로줄)
-  { id: 4,  zone: "left", name: "시네마토크반",      club: "강당 좌1", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌1", time: "운영 시간 추후 안내" },
-  { id: 5,  zone: "left", name: "수학탐구반",        club: "강당 좌2", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌2", time: "운영 시간 추후 안내" },
-  { id: 6,  zone: "left", name: "사람심리연구반",    club: "강당 좌3", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌3", time: "운영 시간 추후 안내" },
-  { id: 7,  zone: "left", name: "화생방",            club: "강당 좌4", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌4", time: "운영 시간 추후 안내" },
-  { id: 8,  zone: "left", name: "교지편집반",        club: "강당 좌5", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌5", time: "운영 시간 추후 안내" },
-  { id: 9,  zone: "left", name: "경영동아리 윤슬",   club: "강당 좌6", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌6", time: "운영 시간 추후 안내" },
+  // 강당 좌1 ~ 좌8
+  { id: 4, zone: "left", name: "시네마토크반", club: "강당 좌1", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌1", time: "운영 시간 추후 안내" },
+  { id: 5, zone: "left", name: "수학탐구반", club: "강당 좌2", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌2", time: "운영 시간 추후 안내" },
+  { id: 6, zone: "left", name: "사람심리연구반", club: "강당 좌3", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌3", time: "운영 시간 추후 안내" },
+  { id: 7, zone: "left", name: "화생방", club: "강당 좌4", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌4", time: "운영 시간 추후 안내" },
+  { id: 8, zone: "left", name: "교지편집반", club: "강당 좌5", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌5", time: "운영 시간 추후 안내" },
+  { id: 9, zone: "left", name: "경영동아리 윤슬", club: "강당 좌6", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌6", time: "운영 시간 추후 안내" },
   { id: 10, zone: "left", name: "문헌정보반_미서당", club: "강당 좌7", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌7", time: "운영 시간 추후 안내" },
-  { id: 11, zone: "left", name: "보드게임제작반",    club: "강당 좌8", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌8", time: "운영 시간 추후 안내" },
+  { id: 11, zone: "left", name: "보드게임제작반", club: "강당 좌8", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌8", time: "운영 시간 추후 안내" },
 
-  // 강당 우1 ~ 우7 (오른쪽 세로줄)
+  // 강당 우1 ~ 우7
   {
     id: 12,
     zone: "right",
@@ -46,25 +46,25 @@ const BOOTHS = [
     }
   },
   { id: 13, zone: "right", name: "맛있는생활과학반", club: "강당 우2", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우2", time: "운영 시간 추후 안내" },
-  { id: 14, zone: "right", name: "과학잡지반",       club: "강당 우3", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우3", time: "운영 시간 추후 안내" },
-  { id: 15, zone: "right", name: "인간행동과 심리",  club: "강당 우4", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우4", time: "운영 시간 추후 안내" },
-  { id: 16, zone: "right", name: "건강탐구반",       club: "강당 우5", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우5", time: "운영 시간 추후 안내" },
-  { id: 17, zone: "right", name: "자연사랑반",       club: "강당 우6", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우6", time: "운영 시간 추후 안내" },
-  { id: 18, zone: "right", name: "학부모회",         club: "강당 우7", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우7", time: "운영 시간 추후 안내" }
+  { id: 14, zone: "right", name: "과학잡지반", club: "강당 우3", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우3", time: "운영 시간 추후 안내" },
+  { id: 15, zone: "right", name: "인간행동과 심리", club: "강당 우4", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우4", time: "운영 시간 추후 안내" },
+  { id: 16, zone: "right", name: "건강탐구반", club: "강당 우5", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우5", time: "운영 시간 추후 안내" },
+  { id: 17, zone: "right", name: "자연사랑반", club: "강당 우6", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우6", time: "운영 시간 추후 안내" },
+  { id: 18, zone: "right", name: "학부모회", club: "강당 우7", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우7", time: "운영 시간 추후 안내" }
 ];
 
 const PERFORMANCES = [
-  { order: 1,  team: "텐텐 (10)",               song: "오늘부터 우리는, cheer up, gentle man", note: "댄스" },
-  { order: 2,  team: "부캉이 (1)",              song: "시차",                                note: "노래" },
-  { order: 3,  team: "혜원걸스 (2)",            song: "sun kiss, 으르렁",                    note: "댄스" },
-  { order: 4,  team: "유서깊은사이 (2)",        song: "anymotion, 퀸덤",                     note: "댄스" },
-  { order: 5,  team: "절대영도 (5)",            song: "Antifreeze",                          note: "밴드" },
-  { order: 6,  team: "예똥이 (1)",              song: "개화",                                note: "노래" },
-  { order: 7,  team: "고배김아 (4)",            song: "레모네이드, igloo",                   note: "댄스" },
-  { order: 8,  team: "1학년 김예원 황혜린 (2)", song: "SaWaDiKa, Rude boy remix",           note: "댄스" },
-  { order: 9,  team: "용담희 윤효빈 (2)",       song: "big poppa, tick tock",                note: "댄스" },
-  { order: 10, team: "신성현 (1)",              song: "like jennie",                         note: "댄스" },
-  { order: 11, team: "102 (2)",                 song: "10 minutes, nobody knows",            note: "댄스" }
+  { order: 1, team: "텐텐 (10)", song: "오늘부터 우리는, cheer up, gentle man", note: "댄스" },
+  { order: 2, team: "부캉이 (1)", song: "시차", note: "노래" },
+  { order: 3, team: "혜원걸스 (2)", song: "sun kiss, 으르렁", note: "댄스" },
+  { order: 4, team: "유서깊은사이 (2)", song: "anymotion, 퀸덤", note: "댄스" },
+  { order: 5, team: "절대영도 (5)", song: "Antifreeze", note: "밴드" },
+  { order: 6, team: "예똥이 (1)", song: "개화", note: "노래" },
+  { order: 7, team: "고배김아 (4)", song: "레모네이드, igloo", note: "댄스" },
+  { order: 8, team: "1학년 김예원 황혜린 (2)", song: "SaWaDiKa, Rude boy remix", note: "댄스" },
+  { order: 9, team: "용담희 윤효빈 (2)", song: "big poppa, tick tock", note: "댄스" },
+  { order: 10, team: "신성현 (1)", song: "like jennie", note: "댄스" },
+  { order: 11, team: "102 (2)", song: "10 minutes, nobody knows", note: "댄스" }
 ];
 
 const MEAL_DATA = {
@@ -80,30 +80,45 @@ const modal = document.querySelector("#boothModal");
 function openBooth(id) {
   const booth = BOOTHS.find(item => item.id === Number(id));
   if (!booth) return;
+
   document.querySelector("#modalTitle").textContent = booth.name;
-  document.querySelector("#modalClub").textContent = booth.club;
+  document.querySelector("#modalClub").textContent = booth.club || "";
   document.querySelector("#modalProgram").textContent = booth.program;
   document.querySelector("#modalMeta").textContent = `${booth.location} · ${booth.time}`;
 
-  const modalBody = modal.querySelector(".modal-body") || modal.querySelector(".modal-content");
-  const existingExtra = modal.querySelector("#makingDeconExtra");
-  if (existingExtra) existingExtra.remove();
+  // 메이킹디콘 부스에서만 예약 영역 표시
+  const reservationSection = modal.querySelector("#decon-reservation");
 
-  if (Array.isArray(booth.teams) && booth.teams.length > 0 && modalBody) {
+  if (reservationSection) {
+    reservationSection.hidden = Number(id) !== 12;
+  }
+
+  // 이전 부스의 추가 정보 제거
+  const existingExtra = modal.querySelector("#makingDeconExtra");
+
+  if (existingExtra) {
+    existingExtra.remove();
+  }
+
+  // 메이킹디콘 팀별 설명과 참여 안내
+  if (Array.isArray(booth.teams) && booth.teams.length > 0) {
     const extraWrap = document.createElement("div");
     extraWrap.id = "makingDeconExtra";
     extraWrap.className = "making-decon-modal-extra";
 
     const teamGrid = document.createElement("div");
     teamGrid.className = "making-decon-teams";
+
     booth.teams.forEach(team => {
       const card = document.createElement("div");
       card.className = "making-decon-team-card";
+
       card.innerHTML = `
         <span class="team-badge">${team.category}</span>
         <strong>${team.title}</strong>
         <p>${team.desc}</p>
       `;
+
       teamGrid.appendChild(card);
     });
 
@@ -112,6 +127,7 @@ function openBooth(id) {
     if (booth.notice) {
       const noticeBox = document.createElement("div");
       noticeBox.className = "making-decon-notice";
+
       noticeBox.innerHTML = `
         <div class="notice-title">체험 참여 안내</div>
         <ul>
@@ -119,10 +135,15 @@ function openBooth(id) {
           <li><strong>[2부]</strong> ${booth.notice.part2.replace("2부 · ", "")}</li>
         </ul>
       `;
+
       extraWrap.appendChild(noticeBox);
     }
 
-    modalBody.appendChild(extraWrap);
+    const modalMeta = modal.querySelector("#modalMeta");
+
+    if (modalMeta) {
+      modalMeta.insertAdjacentElement("afterend", extraWrap);
+    }
   }
 
   modal.hidden = false;
@@ -156,6 +177,7 @@ function createBoothPin(booth) {
     `;
   } else {
     const clubHtml = booth.club ? `<small>${booth.club}</small>` : "";
+
     const stickersHtml = booth.id === 12
       ? `
         <span class="decon-stickers" aria-hidden="true">
@@ -166,10 +188,12 @@ function createBoothPin(booth) {
         </span>
       `
       : "";
+
     pin.innerHTML = `${stickersHtml}<strong>${booth.name}</strong>${clubHtml}`;
   }
 
   pin.addEventListener("click", () => openBooth(booth.id));
+
   return pin;
 }
 
@@ -204,15 +228,19 @@ function renderBooths() {
 
     const item = document.createElement("button");
     item.type = "button";
+
     if (booth.id === 12) {
       item.classList.add("booth-list-item--makingdecon");
     }
+
     item.textContent = `${String(booth.id).padStart(2, "0")}  ${booth.name}`;
     item.addEventListener("click", () => openBooth(booth.id));
+
     boothList.appendChild(item);
   });
 
   centerCol.prepend(stageRow);
+
   boothGrid.innerHTML = "";
   boothGrid.append(leftCol, centerCol, rightCol);
 }
@@ -220,47 +248,70 @@ function renderBooths() {
 function renderPerformances() {
   const tbody = document.querySelector("#performanceTable");
   tbody.innerHTML = "";
+
   PERFORMANCES.forEach(item => {
     const row = document.createElement("tr");
+
     [item.order, item.team, item.song, item.note].forEach(value => {
       const cell = document.createElement("td");
       cell.textContent = value;
       row.appendChild(cell);
     });
+
     tbody.appendChild(row);
   });
 }
 
 function renderMeal() {
   document.querySelector("#mealDate").textContent = MEAL_DATA.date;
+
   const list = document.querySelector("#mealList");
   list.innerHTML = "";
+
   MEAL_DATA.menu.forEach(food => {
     const item = document.createElement("li");
     item.textContent = food;
     list.appendChild(item);
   });
+
   document.querySelector("#allergyNote").textContent = MEAL_DATA.allergy;
 }
 
-document.querySelector("#modalClose").addEventListener("click", () => { modal.hidden = true; });
-modal.addEventListener("click", event => { if (event.target === modal) modal.hidden = true; });
-document.addEventListener("keydown", event => { if (event.key === "Escape") modal.hidden = true; });
+document.querySelector("#modalClose").addEventListener("click", () => {
+  modal.hidden = true;
+});
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) {
+    modal.hidden = true;
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    modal.hidden = true;
+  }
+});
 
 const menuToggle = document.querySelector("#menuToggle");
 const mainNav = document.querySelector("#mainNav");
+
 menuToggle.addEventListener("click", () => {
   const isOpen = mainNav.classList.toggle("open");
   menuToggle.setAttribute("aria-expanded", String(isOpen));
 });
-mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-  mainNav.classList.remove("open");
-  menuToggle.setAttribute("aria-expanded", "false");
-}));
+
+mainNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
 
 renderBooths();
 renderPerformances();
 renderMeal();
+
 
 // 메이킹디콘 1부 구글 시트 실시간 선착순 10명 예약 연동
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqzzdD3IcjJidgLf6HHJczsoXXLaucC0yOAQakSdaUX0OXwVDH-dG3buCkshXuwhRuzg/exec";
@@ -272,29 +323,51 @@ const reserveResultEl = document.querySelector("#reserveResult");
 const reserveClosedNotice = document.querySelector("#reserveClosedNotice");
 
 function applyClosedState() {
-  if (reserveStatusText) reserveStatusText.innerHTML = `<strong>마감 완료</strong> (10 / 10명)`;
-  if (deconReserveForm) deconReserveForm.hidden = true;
-  if (reserveClosedNotice) reserveClosedNotice.hidden = false;
+  if (reserveStatusText) {
+    reserveStatusText.innerHTML = `<strong>마감 완료</strong> (10 / 10명)`;
+  }
+
+  if (deconReserveForm) {
+    deconReserveForm.hidden = true;
+  }
+
+  if (reserveClosedNotice) {
+    reserveClosedNotice.hidden = false;
+  }
 }
 
 function applyOpenState(remain) {
-  if (reserveStatusText) reserveStatusText.innerHTML = `잔여 인원: <strong>${remain}</strong> / 10명`;
-  if (deconReserveForm) deconReserveForm.hidden = false;
-  if (reserveClosedNotice) reserveClosedNotice.hidden = true;
+  if (reserveStatusText) {
+    reserveStatusText.innerHTML = `잔여 인원: <strong>${remain}</strong> / 10명`;
+  }
+
+  if (deconReserveForm) {
+    deconReserveForm.hidden = false;
+  }
+
+  if (reserveClosedNotice) {
+    reserveClosedNotice.hidden = true;
+  }
 }
 
 async function syncSeatStatus() {
-  if (!deconReserveForm || !APPS_SCRIPT_URL.startsWith("http")) return;
+  if (!deconReserveForm || !APPS_SCRIPT_URL.startsWith("http")) {
+    return;
+  }
+
   try {
     const res = await fetch(APPS_SCRIPT_URL);
     const data = await res.json();
+
     if (data.closed) {
       applyClosedState();
     } else {
       applyOpenState(data.remain);
     }
   } catch {
-    if (reserveStatusText) reserveStatusText.textContent = "선착순 10명 접수 중";
+    if (reserveStatusText) {
+      reserveStatusText.textContent = "선착순 10명 접수 중";
+    }
   }
 }
 
@@ -303,10 +376,14 @@ if (deconReserveForm) {
 
   deconReserveForm.addEventListener("submit", async event => {
     event.preventDefault();
+
     const studentId = document.querySelector("#resStudentId").value.trim();
     const name = document.querySelector("#resName").value.trim();
     const phone = document.querySelector("#resPhone").value.trim();
-    if (!studentId || !name || !phone) return;
+
+    if (!studentId || !name || !phone) {
+      return;
+    }
 
     reserveSubmitBtn.disabled = true;
     reserveSubmitBtn.textContent = "예약 확인 중...";
@@ -315,33 +392,49 @@ if (deconReserveForm) {
     try {
       const res = await fetch(APPS_SCRIPT_URL, {
         method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ studentId, name, phone })
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify({
+          studentId,
+          name,
+          phone
+        })
       });
+
       const data = await res.json();
 
       if (data.ok) {
         deconReserveForm.reset();
+
         reserveResultEl.hidden = false;
         reserveResultEl.className = "reserve-result is-success";
-        reserveResultEl.innerHTML = `<strong>예약 완료! (${data.order}번째 / 10명)</strong><br>${studentId} ${name}님, 1부 예약이 접수되었습니다.`;
+
+        reserveResultEl.innerHTML = `
+          <strong>예약 완료! (${data.order}번째 / 10명)</strong><br>
+          ${studentId} ${name}님, 1부 예약이 접수되었습니다.
+        `;
 
         if (data.closed) {
           applyClosedState();
         } else {
           applyOpenState(data.remain);
         }
+
       } else if (data.reason === "closed") {
         applyClosedState();
+
       } else if (data.reason === "duplicate") {
         reserveResultEl.hidden = false;
         reserveResultEl.className = "reserve-result is-error";
         reserveResultEl.textContent = `학번 ${studentId}님은 이미 1부 예약이 완료되었습니다.`;
       }
+
     } catch {
       reserveResultEl.hidden = false;
       reserveResultEl.className = "reserve-result is-error";
       reserveResultEl.textContent = "일시적인 연결 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
+
     } finally {
       reserveSubmitBtn.disabled = false;
       reserveSubmitBtn.textContent = "1부 예약 신청하기";
