@@ -69,6 +69,47 @@
       </div>
     </section>
 
+    <section id="decon-reservation" class="section decon-reserve-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">MAKING DECON · RESERVATION</span>
+      <h2>메이킹디콘 1부 체험 예약</h2>
+      <p>학번, 이름, 전화번호를 입력해 1부 선착순(10명) 예약을 신청해 주세요. 2부는 현장대기로 운영됩니다.</p>
+    </div>
+
+    <div class="reserve-card">
+      <div class="reserve-status-bar">
+        <span class="reserve-badge">1부 선착순 10명</span>
+        <span class="reserve-count" id="reserveStatusText">잔여 인원 확인 중...</span>
+      </div>
+
+      <form id="deconReserveForm" class="reserve-form">
+        <div class="form-row">
+          <label for="resStudentId">학번</label>
+          <input type="text" id="resStudentId" name="studentId" placeholder="예: 20512" required />
+        </div>
+        <div class="form-row">
+          <label for="resName">이름</label>
+          <input type="text" id="resName" name="name" placeholder="예: 이초아" required />
+        </div>
+        <div class="form-row">
+          <label for="resPhone">전화번호</label>
+          <input type="tel" id="resPhone" name="phone" placeholder="예: 010-1234-5678" required />
+        </div>
+
+        <button type="submit" id="reserveSubmitBtn" class="reserve-submit-btn">1부 예약 신청하기</button>
+      </form>
+
+      <div id="reserveResult" class="reserve-result" hidden></div>
+
+      <div id="reserveClosedNotice" class="reserve-closed-box" hidden>
+        <strong>1부 선착순 예약(10명)이 마감되었습니다.</strong>
+        <p>2부는 별도 예약 없이 체육관 강당 우1(메이킹디콘 부스) 앞에서 현장 대기로 참여할 수 있어요!</p>
+      </div>
+    </div>
+  </div>
+</section>
+    
     <section class="section-tint" id="stage">
       <div class="section-wrap">
         <div class="section-heading">
