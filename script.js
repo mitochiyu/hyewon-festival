@@ -137,7 +137,7 @@ function openBooth(id) {
       <div>
         <h4>① 로봇팀 활동 사진</h4>
         <img
-          src="assets/robot-team-photo.webp"
+          src="assets/robot-team-photo.webp.png"
           alt="로봇팀 활동 사진"
           loading="lazy"
           style="width:100%;height:auto;border-radius:10px;"
