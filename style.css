@@ -622,3 +622,147 @@ footer .footer-small { margin-top: 15px; font: 9px 'Playfair Display', serif; le
     grid-template-columns: 1fr;
   }
 }
+/* 메이킹디콘 1부 예약 섹션 */
+.decon-reserve-section {
+  padding: 56px 0;
+}
+
+.reserve-card {
+  max-width: 480px;
+  margin: 0 auto;
+  background: #fffdfb;
+  border: 1.5px solid #d9b8a8;
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: 0 8px 24px rgba(92, 28, 42, 0.08);
+}
+
+.reserve-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #efe0d6;
+}
+
+.reserve-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: #5c1c2a;
+  background: #f5e2d8;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.reserve-count {
+  font-size: 13px;
+  color: #4a393e;
+}
+
+.reserve-count strong {
+  color: #8c3b4a;
+  font-size: 15px;
+}
+
+.reserve-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.reserve-form .form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.reserve-form label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #3a2a2e;
+}
+
+.reserve-form input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #d8c3b8;
+  border-radius: 10px;
+  font-size: 14px;
+  background: #fff;
+  color: #261b1e;
+  box-sizing: border-box;
+}
+
+.reserve-form input:focus {
+  outline: none;
+  border-color: #8c3b4a;
+  box-shadow: 0 0 0 3px rgba(140, 59, 74, 0.12);
+}
+
+.reserve-submit-btn {
+  margin-top: 4px;
+  padding: 13px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #5c1c2a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reserve-submit-btn:hover:not(:disabled) {
+  background: #762637;
+}
+
+.reserve-submit-btn:disabled {
+  background: #b8a6aa;
+  cursor: not-allowed;
+}
+
+.reserve-result {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.reserve-result.is-success {
+  background: #f3faf5;
+  border: 1px solid #b7dec3;
+  color: #1f5c35;
+}
+
+.reserve-result.is-error {
+  background: #fdf2f2;
+  border: 1px solid #e6b8b8;
+  color: #8a2424;
+}
+
+.reserve-closed-box {
+  margin-top: 12px;
+  padding: 18px 14px;
+  border-radius: 12px;
+  background: #f9ece6;
+  border: 1px solid #dfb8a6;
+  color: #5c1c2a;
+  text-align: center;
+}
+
+.reserve-closed-box strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.reserve-closed-box p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #463237;
+}
