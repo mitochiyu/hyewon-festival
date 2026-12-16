@@ -110,62 +110,67 @@ function openBooth(id) {
     const teamGrid = document.createElement("div");
     teamGrid.className = "making-decon-teams";
 
+    
     booth.teams.forEach(team => {
-      const card = document.createElement("div");
-      card.className = "making-decon-team-card";
+  const card = document.createElement("div");
+  card.className = "making-decon-team-card";
 
-      card.innerHTML = `
-        <span class="team-badge">${team.category}</span>
-        <strong>${team.title}</strong>
-        <p>${team.desc}</p>
-      `;
+  card.innerHTML = `
+    <span class="team-badge">${team.category}</span>
+    <strong>${team.title}</strong>
+    <p>${team.desc}</p>
+  `;
 
-      // 로봇 팀 카드만 클릭 가능하게 설정
-      if (team.category === "로봇 팀") {
-        card.setAttribute("role", "button");
-        card.setAttribute("tabindex", "0");
-        card.setAttribute("aria-expanded", "false");
-        card.setAttribute("aria-label", "로봇팀 사진과 영상 보기");
-      }
+  if (team.category === "로봇 팀") {
+    const detailButton = document.createElement("button");
+    detailButton.type = "button";
+    detailButton.textContent = "자세히 알아보기 ↓";
+    detailButton.className = "robot-detail-button";
 
-      teamGrid.appendChild(card);
-    });
+    const media = document.createElement("div");
+    media.hidden = true;
+    media.className = "robot-team-media";
 
-    extraWrap.appendChild(teamGrid);
+    media.innerHTML = `
+      <h3>로봇팀 활동 소개</h3>
 
-    // 로봇 팀을 누르면 사진과 영상 표시
-    const robotMedia = document.createElement("div");
-    robotMedia.id = "robotTeamMedia";
-    robotMedia.hidden = true;
-    robotMedia.style.cssText = "margin-top: 18px; padding: 16px; border: 1px solid #e5d8d0; border-radius: 14px; background: #fffaf6;";
-
-    robotMedia.innerHTML = `
-      <h3 style="margin: 0 0 12px; color: #542b3a;">로봇팀 활동 소개</h3>
-
-      <div style="margin-bottom: 18px;">
-        <h4 style="margin: 0 0 8px; color: #542b3a;">① 로봇팀 활동 사진</h4>
+      <div>
+        <h4>① 로봇팀 활동 사진</h4>
         <img
           src="assets/robot-team-photo.webp"
           alt="로봇팀 활동 사진"
           loading="lazy"
-          style="display: block; width: 100%; height: auto; border-radius: 10px;"
+          style="width:100%;height:auto;border-radius:10px;"
         >
       </div>
 
       <div>
-        <h4 style="margin: 0 0 8px; color: #542b3a;">② 로봇 작동 영상</h4>
+        <h4>② 로봇 작동 영상</h4>
         <video
           controls
           playsinline
           preload="metadata"
-          style="display: block; width: 100%; max-height: 520px; background: #000; border-radius: 10px;"
+          style="width:100%;max-height:520px;background:#000;border-radius:10px;"
         >
           <source src="assets/robot-team-video.mp4" type="video/mp4">
-          브라우저에서 이 영상을 재생할 수 없습니다.
+          브라우저에서 영상을 재생할 수 없습니다.
         </video>
       </div>
     `;
 
+    detailButton.addEventListener("click", () => {
+      media.hidden = !media.hidden;
+      detailButton.textContent = media.hidden
+        ? "자세히 알아보기 ↓"
+        : "접기 ↑";
+    });
+
+    card.appendChild(detailButton);
+    card.appendChild(media);
+  }
+
+  teamGrid.appendChild(card);
+});
     const robotTeamCard = [...teamGrid.children].find(
       card => card.querySelector(".team-badge")?.textContent.trim() === "로봇 팀"
     );
