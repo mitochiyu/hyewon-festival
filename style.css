@@ -253,6 +253,42 @@ footer .footer-small { margin-top: 15px; font: 9px 'Playfair Display', serif; le
     padding: 16px;
   }
 
+  .robot-detail-button {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 11px 14px;
+  border: 1px solid #9b5967;
+  border-radius: 9px;
+  background: #f8eae5;
+  color: #713d4a;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.robot-detail-button:hover {
+  background: #efd8d1;
+}
+
+.robot-team-media {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #eadbd5;
+}
+
+.robot-team-media h3 {
+  margin-bottom: 16px;
+}
+
+.robot-team-media h4 {
+  margin: 16px 0 10px;
+}
+
+.robot-team-media[hidden] {
+  display: none;
+}
+
   .booth-list {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
