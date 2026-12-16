@@ -261,3 +261,90 @@ mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () 
 renderBooths();
 renderPerformances();
 renderMeal();
+
+// 메이킹디콘 1부 구글 시트 실시간 선착순 10명 예약 연동
+const APPS_SCRIPT_URL = "여기에_복사한_웹앱_URL_붙여넣기";
+
+const deconReserveForm = document.querySelector("#deconReserveForm");
+const reserveStatusText = document.querySelector("#reserveStatusText");
+const reserveSubmitBtn = document.querySelector("#reserveSubmitBtn");
+const reserveResultEl = document.querySelector("#reserveResult");
+const reserveClosedNotice = document.querySelector("#reserveClosedNotice");
+
+function applyClosedState() {
+  if (reserveStatusText) reserveStatusText.innerHTML = `<strong>마감 완료</strong> (10 / 10명)`;
+  if (deconReserveForm) deconReserveForm.hidden = true;
+  if (reserveClosedNotice) reserveClosedNotice.hidden = false;
+}
+
+function applyOpenState(remain) {
+  if (reserveStatusText) reserveStatusText.innerHTML = `잔여 인원: <strong>${remain}</strong> / 10명`;
+  if (deconReserveForm) deconReserveForm.hidden = false;
+  if (reserveClosedNotice) reserveClosedNotice.hidden = true;
+}
+
+async function syncSeatStatus() {
+  if (!deconReserveForm || !APPS_SCRIPT_URL.startsWith("http")) return;
+  try {
+    const res = await fetch(APPS_SCRIPT_URL);
+    const data = await res.json();
+    if (data.closed) {
+      applyClosedState();
+    } else {
+      applyOpenState(data.remain);
+    }
+  } catch {
+    if (reserveStatusText) reserveStatusText.textContent = "선착순 10명 접수 중";
+  }
+}
+
+if (deconReserveForm) {
+  syncSeatStatus();
+
+  deconReserveForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const studentId = document.querySelector("#resStudentId").value.trim();
+    const name = document.querySelector("#resName").value.trim();
+    const phone = document.querySelector("#resPhone").value.trim();
+    if (!studentId || !name || !phone) return;
+
+    reserveSubmitBtn.disabled = true;
+    reserveSubmitBtn.textContent = "예약 확인 중...";
+    reserveResultEl.hidden = true;
+
+    try {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ studentId, name, phone })
+      });
+      const data = await res.json();
+
+      if (data.ok) {
+        deconReserveForm.reset();
+        reserveResultEl.hidden = false;
+        reserveResultEl.className = "reserve-result is-success";
+        reserveResultEl.innerHTML = `<strong>예약 완료! (${data.order}번째 / 10명)</strong><br>${studentId} ${name}님, 1부 예약이 접수되었습니다.`;
+
+        if (data.closed) {
+          applyClosedState();
+        } else {
+          applyOpenState(data.remain);
+        }
+      } else if (data.reason === "closed") {
+        applyClosedState();
+      } else if (data.reason === "duplicate") {
+        reserveResultEl.hidden = false;
+        reserveResultEl.className = "reserve-result is-error";
+        reserveResultEl.textContent = `학번 ${studentId}님은 이미 1부 예약이 완료되었습니다.`;
+      }
+    } catch {
+      reserveResultEl.hidden = false;
+      reserveResultEl.className = "reserve-result is-error";
+      reserveResultEl.textContent = "일시적인 연결 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
+    } finally {
+      reserveSubmitBtn.disabled = false;
+      reserveSubmitBtn.textContent = "1부 예약 신청하기";
+    }
+  });
+}
