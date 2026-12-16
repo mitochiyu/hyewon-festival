@@ -1,3 +1,4 @@
+
 /*
   목련제 사이트 데이터 수정 안내
   아래 BOOTHS, PERFORMANCES, MEAL_DATA만 바꾸면 화면 내용이 자동으로 바뀝니다.
@@ -119,10 +120,74 @@ function openBooth(id) {
         <p>${team.desc}</p>
       `;
 
+      // 로봇 팀 카드만 클릭 가능하게 설정
+      if (team.category === "로봇 팀") {
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("aria-expanded", "false");
+        card.setAttribute("aria-label", "로봇팀 사진과 영상 보기");
+      }
+
       teamGrid.appendChild(card);
     });
 
     extraWrap.appendChild(teamGrid);
+
+    // 로봇 팀을 누르면 사진과 영상 표시
+    const robotMedia = document.createElement("div");
+    robotMedia.id = "robotTeamMedia";
+    robotMedia.hidden = true;
+    robotMedia.style.cssText = "margin-top: 18px; padding: 16px; border: 1px solid #e5d8d0; border-radius: 14px; background: #fffaf6;";
+
+    robotMedia.innerHTML = `
+      <h3 style="margin: 0 0 12px; color: #542b3a;">로봇팀 활동 소개</h3>
+
+      <div style="margin-bottom: 18px;">
+        <h4 style="margin: 0 0 8px; color: #542b3a;">① 로봇팀 활동 사진</h4>
+        <img
+          src="assets/robot-team-photo.webp"
+          alt="로봇팀 활동 사진"
+          loading="lazy"
+          style="display: block; width: 100%; height: auto; border-radius: 10px;"
+        >
+      </div>
+
+      <div>
+        <h4 style="margin: 0 0 8px; color: #542b3a;">② 로봇 작동 영상</h4>
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          style="display: block; width: 100%; max-height: 520px; background: #000; border-radius: 10px;"
+        >
+          <source src="assets/robot-team-video.mp4" type="video/mp4">
+          브라우저에서 이 영상을 재생할 수 없습니다.
+        </video>
+      </div>
+    `;
+
+    const robotTeamCard = [...teamGrid.children].find(
+      card => card.querySelector(".team-badge")?.textContent.trim() === "로봇 팀"
+    );
+
+    if (robotTeamCard) {
+      const toggleRobotMedia = () => {
+        const willOpen = robotMedia.hidden;
+        robotMedia.hidden = !willOpen;
+        robotTeamCard.setAttribute("aria-expanded", String(willOpen));
+      };
+
+      robotTeamCard.addEventListener("click", toggleRobotMedia);
+
+      robotTeamCard.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          toggleRobotMedia();
+        }
+      });
+    }
+
+    extraWrap.appendChild(robotMedia);
 
     if (booth.notice) {
       const noticeBox = document.createElement("div");
