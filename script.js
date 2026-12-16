@@ -111,7 +111,7 @@ function openBooth(id) {
     teamGrid.className = "making-decon-teams";
 
     
-    booth.teams.forEach(team => {
+   booth.teams.forEach(team => {
   const card = document.createElement("div");
   card.className = "making-decon-team-card";
 
@@ -171,28 +171,11 @@ function openBooth(id) {
 
   teamGrid.appendChild(card);
 });
-    const robotTeamCard = [...teamGrid.children].find(
-      card => card.querySelector(".team-badge")?.textContent.trim() === "로봇 팀"
-    );
 
-    if (robotTeamCard) {
-      const toggleRobotMedia = () => {
-        const willOpen = robotMedia.hidden;
-        robotMedia.hidden = !willOpen;
-        robotTeamCard.setAttribute("aria-expanded", String(willOpen));
-      };
+// 팀 카드 목록을 추가
+extraWrap.appendChild(teamGrid);
 
-      robotTeamCard.addEventListener("click", toggleRobotMedia);
-
-      robotTeamCard.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          toggleRobotMedia();
-        }
-      });
-    }
-
-    extraWrap.appendChild(robotMedia);
+    
 
     if (booth.notice) {
       const noticeBox = document.createElement("div");
