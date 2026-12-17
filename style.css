@@ -911,5 +911,67 @@ footer .footer-small { margin-top: 15px; font: 9px 'Playfair Display', serif; le
   width: 100%;
   grid-column: 1 / -1;
 }
+/* 포스터형 메인 히어로 */
+.hero.hero--poster {
+  padding: 0;
+  margin: 0;
+  background: #fdf6e9; /* 포스터 배경과 어울리는 따뜻한 크림 톤 */
+}
+
+.hero-poster-wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-poster-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hero-poster-actions {
+  width: 100%;
+  padding: 20px 20px 26px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(180deg, #f4f7f2 0%, #faf6f0 100%);
+  border-bottom: 1px solid #eadfd4;
+}
+
+.hero-poster-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 190px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: #145b57; /* 포스터의 딥그린 포인트 컬러 */
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  box-shadow: 0 6px 16px rgba(20, 91, 87, 0.2);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.hero-poster-btn:hover {
+  background: #0f4643;
+  transform: translateY(-1px);
+}
+
+.hero-poster-credit {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b635e;
+  letter-spacing: 0.02em;
+}
 
 
