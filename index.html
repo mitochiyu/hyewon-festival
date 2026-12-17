@@ -177,6 +177,137 @@
       </div>
     </section>
 
+        <!-- 좌석 배치도 -->
+    <section class="section-wrap" id="seating">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">SEATING CHART</p>
+          <h2>학생 좌석 배치도</h2>
+        </div>
+        <p>장소를 선택해 좌석 위치를<br>미리 확인해 보세요.</p>
+      </div>
+
+      <div class="seating-tabs" role="tablist" aria-label="좌석 배치도 장소 선택">
+        <button type="button" class="seating-tab is-active" data-seating-target="gymSeating" role="tab" aria-selected="true">
+          체육관 좌석 배치도
+        </button>
+        <button type="button" class="seating-tab" data-seating-target="concertSeating" role="tab" aria-selected="false">
+          콘서트홀 좌석 배치도
+        </button>
+      </div>
+
+      <!-- 체육관 좌석 배치도 -->
+      <div class="seating-panel is-active" id="gymSeating">
+        <div class="gym-seat-shell">
+          <div class="gym-seat-top-note">상층</div>
+          <div class="gym-seat-main">
+            <div class="gym-seat-side-wing">상층</div>
+
+            <div class="gym-seat-center">
+              <div class="gym-seat-stage">무 대</div>
+              <div class="gym-seat-floor-label">하 층</div>
+
+              <div class="gym-seat-grades">
+                <div class="gym-grade-col">
+                  <div class="gym-grade-title">2학년</div>
+                  <div class="gym-class-row">
+                    <span>8반</span><span>7반</span><span>6반</span><span>5반</span>
+                    <span>4반</span><span>3반</span><span>2반</span><span>1반</span>
+                  </div>
+                  <div class="gym-line-guide">반 별 1 줄</div>
+                </div>
+
+                <div class="gym-grade-col">
+                  <div class="gym-grade-title">1학년</div>
+                  <div class="gym-class-row">
+                    <span>8반</span><span>7반</span><span>6반</span><span>5반</span>
+                    <span>4반</span><span>3반</span><span>2반</span><span>1반</span>
+                  </div>
+                  <div class="gym-line-guide">반 별 1 줄</div>
+                </div>
+              </div>
+
+              <div class="gym-grade-3">3학년</div>
+            </div>
+
+            <div class="gym-seat-side-wing">상층</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 콘서트홀 좌석 배치도 -->
+      <div class="seating-panel" id="concertSeating" hidden>
+        <div class="concert-shell">
+          <div class="concert-top-bar">
+            <span class="concert-entry">{입구}</span>
+            <strong class="concert-title">콘 서 트 홀</strong>
+            <span class="concert-spacer" aria-hidden="true"></span>
+          </div>
+
+          <div class="concert-extra-seats">
+            <span>부족한 좌석용 대체 여분 의자 2줄</span>
+            <span>부족한 좌석용 대체 여분 의자 1줄</span>
+          </div>
+
+          <div class="concert-grid">
+            <div class="concert-table-col">
+              <div class="concert-table-box">테이블석<br><strong>2-8</strong></div>
+              <div class="concert-table-box"><strong>2-7</strong></div>
+            </div>
+
+            <div class="concert-aisle">통<br>로</div>
+
+            <div class="concert-block-col">
+              <div class="concert-cell">2-6</div>
+              <div class="concert-cell">2-5</div>
+              <div class="concert-cell">2-4</div>
+              <div class="concert-cell">2-3</div>
+            </div>
+
+            <div class="concert-aisle">통<br>로</div>
+
+            <div class="concert-center-col">
+              <div class="concert-center-pair">
+                <div class="concert-cell tall">2-1</div>
+                <div class="concert-cell tall">1-1</div>
+              </div>
+              <div class="concert-center-pair">
+                <div class="concert-cell tall">2-2</div>
+                <div class="concert-cell tall">1-2</div>
+              </div>
+              <div class="concert-center-pair">
+                <div class="concert-cell short">2-3</div>
+                <div class="concert-cell short">1-3</div>
+              </div>
+            </div>
+
+            <div class="concert-aisle">통<br>로</div>
+
+            <div class="concert-block-col">
+              <div class="concert-cell">1-6</div>
+              <div class="concert-cell">1-5</div>
+              <div class="concert-cell">1-4</div>
+              <div class="concert-cell">1-3</div>
+            </div>
+
+            <div class="concert-aisle">통<br>로</div>
+
+            <div class="concert-table-col">
+              <div class="concert-table-box">테이블석<br><strong>1-8</strong></div>
+              <div class="concert-table-box"><strong>1-7</strong></div>
+            </div>
+          </div>
+
+          <div class="concert-stage">무 대</div>
+
+          <p class="concert-note">
+            * 정확하게 인원을 줄마다 끊을 수 없어 대략적으로 표를 만들었고, 이로 인해 학생들이 반이 다르게 겹쳐 앉을 수 있습니다. 최대한 밑에서부터 당겨 앉을 수 있도록 담임선생님들도 지도 부탁드립니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+
     <!-- 장기자랑 -->
     <section class="section-tint" id="stage">
       <div class="section-wrap">
