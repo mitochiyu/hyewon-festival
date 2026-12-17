@@ -318,6 +318,7 @@ function renderBooths() {
       mainPinsWrap.appendChild(pin);
     }
   });
+};
 
   centerCol.prepend(stageRow);
   boothGrid.innerHTML = "";
