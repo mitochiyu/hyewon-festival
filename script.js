@@ -63,7 +63,7 @@ const BOOTHS = [
   { id: 15, zone: "right", name: "인간행동과 심리", club: "강당 우4", location: "체육관 강당 우4", poster: "assets/인간행동과 심리 2.png"},
   { id: 16, zone: "right", name: "건강탐구반", club: "강당 우5", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우5",  poster: "assets/건강탐구반 1.png" },
   { id: 17, zone: "right", name: "자연사랑반", club: "강당 우6", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우6",  poster: "assets/자연사랑 2 (1).png"  },
-  { id: 18, zone: "right", name: "학부모회", club: "강당 우7", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우7" },
+  { id: 18, zone: "right", name: "학부모회", club: "강당 우7", program: "레트로 키링 만들기 - 학부모들의 어린시절 추억을 함꼐 공유하고 자녀와 공감하기", location: "체육관 강당 우7" },
 
   // 본관 부스 3개소
   { id: 19, zone: "main", name: "배드민턴B반", club: "본관 · 혜원짐", program: "배드민턴B반 체험 및 전시 부스", location: "본관 · 혜원짐", time: "운영 시간 추후 안내" , poster: "assets/배드민턴B반.png" },
