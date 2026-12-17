@@ -15,7 +15,7 @@ const BOOTHS = [
   { id: 6, zone: "left", name: "사람심리연구반", club: "강당 좌3", location: "체육관 강당 좌3", poster: "assets/사람심리.png"},
   { id: 7, zone: "left", name: "화생방", club: "강당 좌4", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌4" , poster: "assets/화생방 1.png" },
   { id: 8, zone: "left", name: "교지편집반", club: "강당 좌5", location: "체육관 강당 좌5", poster: "assets/교지편집반.jpeg"},
-  { id: 9, zone: "left", name: "경영동아리 윤슬", club: "강당 좌6", , location: "체육관 강당 좌6", poster: "assets/경영동아리 윤슬.png" },
+  { id: 9, zone: "left", name: "경영동아리 윤슬", club: "강당 좌6", location: "체육관 강당 좌6", poster: "assets/경영동아리 윤슬.png" },
   { id: 10, zone: "left", name: "문헌정보반_미서당", club: "강당 좌7", location: "체육관 강당 좌7", poster: "assets/미서당.png" },
   { id: 11, zone: "left", name: "보드게임제작반", club: "강당 좌8", location: "체육관 강당 좌8", poster: "assets/보드게임제작반.png" },
 
