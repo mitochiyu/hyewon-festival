@@ -301,8 +301,6 @@ function renderBooths() {
   mainZoneBox.innerHTML = `<div class="floor-main-title">본관 (혜원짐 · 미술실)</div><div class="floor-main-pins"></div>`;
   const mainPinsWrap = mainZoneBox.querySelector(".floor-main-pins");
 
-  boothList.innerHTML = "";
-
   BOOTHS.forEach(booth => {
     const pin = createBoothPin(booth);
 
@@ -319,25 +317,44 @@ function renderBooths() {
       pin.classList.add("booth-pin--main");
       mainPinsWrap.appendChild(pin);
     }
+  });
 
+  centerCol.prepend(stageRow);
+  boothGrid.innerHTML = "";
+  boothGrid.append(leftCol, centerCol, rightCol, mainZoneBox);
+
+  // 부스 목록: '무대앞 중앙*' 제외 + 가나다순 정렬 + 메이킹디콘 배치도 동일 꾸미기
+  const sortedListBooths = BOOTHS
+    .filter(booth => booth.zone !== "center")
+    .sort((a, b) => a.name.localeCompare(b.name, "ko"));
+
+  boothList.innerHTML = "";
+
+  sortedListBooths.forEach(booth => {
     const item = document.createElement("button");
     item.type = "button";
 
     if (booth.id === 12) {
-      item.classList.add("booth-list-item--makingdecon");
+      item.className = "booth-pin booth-pin--makingdecon booth-list-item--makingdecon";
+      item.innerHTML = `
+        <span class="decon-stickers" aria-hidden="true">
+          <i class="sticker sticker-tree">🎄</i>
+          <i class="sticker sticker-santa">🎅</i>
+          <i class="sticker sticker-car">🚙</i>
+          <i class="sticker sticker-bot">🤖</i>
+        </span>
+        <strong>${booth.name}</strong>
+        <small>${booth.club}</small>
+      `;
+    } else {
+      item.textContent = booth.name;
     }
 
-    item.textContent = `${String(booth.id).padStart(2, "0")}  ${booth.name}`;
     item.addEventListener("click", () => openBooth(booth.id));
-
     boothList.appendChild(item);
   });
-
-  centerCol.prepend(stageRow);
-
-  boothGrid.innerHTML = "";
-  boothGrid.append(leftCol, centerCol, rightCol, mainZoneBox);
 }
+
 
 
 function renderPerformances() {
