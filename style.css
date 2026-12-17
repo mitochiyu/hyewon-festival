@@ -90,7 +90,27 @@ footer .footer-small { margin-top: 15px; font: 9px 'Playfair Display', serif; le
 .modal-close { position: absolute; top: 10px; right: 15px; border: 0; background: none; color: var(--wine); font-size: 28px; cursor: pointer; }
 .modal h2 { color: var(--wine); font-size: 25px; }
 .modal-club { margin: 5px 0 16px; color: var(--muted); font-size: 12px; }
-.poster-placeholder { min-height: 145px; display: grid; place-items: center; margin-bottom: 20px; border: 1px dashed #cbb6a7; background: var(--cream); color: #9c8379; font: 18px 'Playfair Display', serif; letter-spacing: .15em; }
+.poster-placeholder {
+  width: 100%;
+  max-height: 420px;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  border: 1px dashed #cbb6a7;
+  background: var(--cream);
+  color: #9c8379;
+}
+
+.poster-placeholder img {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  height: auto;
+  object-fit: contain;
+}
 .modal h3 { color: var(--wine); font-size: 13px; margin: 0 0 5px; }
 #modalProgram { margin: 0; font-size: 13px; }
 .modal-meta { margin: 15px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
