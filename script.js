@@ -6,18 +6,18 @@
 
 const BOOTHS = [
   // 무대 바로 아래
-  { id: 1, zone: "stage-left", name: "배드민턴 A반", club: "무대 앞", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 왼쪽", time: "운영 시간 추후 안내" ,poster: "assets/배드민턴A반.png" },
-  { id: 3, zone: "center", name: "무대앞 중앙*", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대앞 중앙", time: "운영 시간 추후 안내" },
+  { id: 1, zone: "stage-left", name: "배드민턴 A반", club: "무대 앞", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 왼쪽" ,poster: "assets/배드민턴A반.png" },
+  { id: 3, zone: "center", name: "무대앞 중앙*", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대앞 중앙" },
 
   // 강당 좌1 ~ 좌8
-  { id: 4, zone: "left", name: "시네마토크반", club: "강당 좌1", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌1", time: "운영 시간 추후 안내", poster: "assets/시네마토크 1.png" },
-  { id: 5, zone: "left", name: "수학탐구반", club: "강당 좌2", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌2", time: "운영 시간 추후 안내", poster: "assets/수학탐구반.png"},
-  { id: 6, zone: "left", name: "사람심리연구반", club: "강당 좌3", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌3", time: "운영 시간 추후 안내",poster: "assets/사람심리.png"},
-  { id: 7, zone: "left", name: "화생방", club: "강당 좌4", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌4", time: "운영 시간 추후 안내" , poster: "assets/화생방 1.png" },
-  { id: 8, zone: "left", name: "교지편집반", club: "강당 좌5", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌5", time: "운영 시간 추후 안내" , poster: "assets/교지편집반.jpeg"},
-  { id: 9, zone: "left", name: "경영동아리 윤슬", club: "강당 좌6", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌6", time: "운영 시간 추후 안내", poster: "assets/경영동아리 윤슬.png" },
-  { id: 10, zone: "left", name: "문헌정보반_미서당", club: "강당 좌7", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌7", time: "운영 시간 추후 안내" , poster: "assets/미서당.png" },
-  { id: 11, zone: "left", name: "보드게임제작반", club: "강당 좌8", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌8", time: "운영 시간 추후 안내" , poster: "assets/보드게임제작반.png" },
+  { id: 4, zone: "left", name: "시네마토크반", club: "강당 좌1", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌1", poster: "assets/시네마토크 1.png" },
+  { id: 5, zone: "left", name: "수학탐구반", club: "강당 좌2",  location: "체육관 강당 좌2", poster: "assets/수학탐구반.png"},
+  { id: 6, zone: "left", name: "사람심리연구반", club: "강당 좌3", location: "체육관 강당 좌3", poster: "assets/사람심리.png"},
+  { id: 7, zone: "left", name: "화생방", club: "강당 좌4", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌4" , poster: "assets/화생방 1.png" },
+  { id: 8, zone: "left", name: "교지편집반", club: "강당 좌5", location: "체육관 강당 좌5", poster: "assets/교지편집반.jpeg"},
+  { id: 9, zone: "left", name: "경영동아리 윤슬", club: "강당 좌6", , location: "체육관 강당 좌6", poster: "assets/경영동아리 윤슬.png" },
+  { id: 10, zone: "left", name: "문헌정보반_미서당", club: "강당 좌7", location: "체육관 강당 좌7", poster: "assets/미서당.png" },
+  { id: 11, zone: "left", name: "보드게임제작반", club: "강당 좌8", location: "체육관 강당 좌8", poster: "assets/보드게임제작반.png" },
 
   // 강당 우1 ~ 우7
   {
@@ -45,12 +45,12 @@ const BOOTHS = [
       part2: "2부 · 별도 예약 없이 현장대기 순으로 체험 진행"
     }
   },
-  { id: 13, zone: "right", name: "맛있는생활과학반", club: "강당 우2", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우2", time: "운영 시간 추후 안내", poster: "assets/맛생 1.png" },
-  { id: 14, zone: "right", name: "과학잡지반", club: "강당 우3", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우3", time: "운영 시간 추후 안내" , poster: "assets/과학잡지반.png" },
-  { id: 15, zone: "right", name: "인간행동과 심리", club: "강당 우4", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우4", time: "운영 시간 추후 안내", poster: "assets/인간행동과 심리 2.png"},
-  { id: 16, zone: "right", name: "건강탐구반", club: "강당 우5", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우5", time: "운영 시간 추후 안내", poster: "assets/건강탐구반 1.png" },
-  { id: 17, zone: "right", name: "자연사랑반", club: "강당 우6", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우6", time: "운영 시간 추후 안내", poster: "assets/자연사랑 2 (1).png"  },
-  { id: 18, zone: "right", name: "학부모회", club: "강당 우7", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우7", time: "운영 시간 추후 안내", },
+  { id: 13, zone: "right", name: "맛있는생활과학반", club: "강당 우2", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우2", poster: "assets/맛생 1.png" },
+  { id: 14, zone: "right", name: "과학잡지반", club: "강당 우3",  location: "체육관 강당 우3" , poster: "assets/과학잡지반.png" },
+  { id: 15, zone: "right", name: "인간행동과 심리", club: "강당 우4", location: "체육관 강당 우4", poster: "assets/인간행동과 심리 2.png"},
+  { id: 16, zone: "right", name: "건강탐구반", club: "강당 우5", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우5",  poster: "assets/건강탐구반 1.png" },
+  { id: 17, zone: "right", name: "자연사랑반", club: "강당 우6", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우6",  poster: "assets/자연사랑 2 (1).png"  },
+  { id: 18, zone: "right", name: "학부모회", club: "강당 우7", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우7" },
 
   // 본관 부스 3개소
   { id: 19, zone: "main", name: "배드민턴B반", club: "본관 · 혜원짐", program: "배드민턴B반 체험 및 전시 부스", location: "본관 · 혜원짐", time: "운영 시간 추후 안내" , poster: "assets/배드민턴B반.png" },
