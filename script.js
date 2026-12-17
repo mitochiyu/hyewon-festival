@@ -318,7 +318,6 @@ function renderBooths() {
       mainPinsWrap.appendChild(pin);
     }
   });
-};
 
   centerCol.prepend(stageRow);
   boothGrid.innerHTML = "";
@@ -353,7 +352,7 @@ function renderBooths() {
     item.addEventListener("click", () => openBooth(booth.id));
     boothList.appendChild(item);
   });
-
+}
 
 
 function renderPerformances() {
