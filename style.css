@@ -104,31 +104,18 @@ footer .footer-small { margin-top: 15px; font: 9px 'Playfair Display', serif; le
   color: #9c8379;
 }
 
-.poster-placeholder img {
-  display: block;
+.poster-placeholder {
   width: 100%;
-  max-height: 420px;
-  height: auto;
-  object-fit: contain;
-}
-.modal h3 { color: var(--wine); font-size: 13px; margin: 0 0 5px; }
-#modalProgram { margin: 0; font-size: 13px; }
-.modal-meta { margin: 15px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
-@media (max-width: 700px) {
-  .site-header { height: 66px; }
-  .menu-toggle { display: block; }
-  .main-nav { display: none; position: absolute; top: 65px; left: 0; right: 0; padding: 18px 6%; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; gap: 15px; }
-  .main-nav.open { display: flex; }
-  .hero { min-height: 410px; }
-  .hero-flower { right: -5%; top: 12%; font-size: 120px; }
-  .section-wrap { padding: 62px 0; }
-  .section-heading { align-items: start; flex-direction: column; gap: 8px; }
-  .section-heading > p { text-align: left; }
-  .map-layout { grid-template-columns: 1fr; }
-  .gym-map { min-height: 380px; padding: 14px; }
-  .booth-grid { gap: 7px; padding-left: 0; padding-right: 0; }
-  .booth-pin { min-height: 75px; }
-  .meal-card { padding: 22px; }
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  border: 1px dashed #cbb6a7;
+  background: var(--cream);
+  color: #9c8379;
 }
 /* 체육관 실제 배치도 레이아웃 */
 .booth-floorplan {
