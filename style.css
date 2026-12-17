@@ -881,5 +881,15 @@ footer .footer-small { margin-top: 15px; font: 9px 'Playfair Display', serif; le
     grid-template-columns: 1fr;
   }
 }
+/* 무대 아래 배드민턴 A반 가로 전체 폭으로 확장 */
+.floor-stage-row {
+  grid-template-columns: 1fr;
+}
+
+.floor-stage-row .booth-pin {
+  flex: 1 1 100%;
+  width: 100%;
+  grid-column: 1 / -1;
+}
 
 
