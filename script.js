@@ -25,6 +25,7 @@ const BOOTHS = [
     zone: "right",
     name: "메이킹디콘",
     club: "강당 우1",
+    poster: "assets/robot-team-1.png",
     program: "자율주행 및 로봇 팀 체험 부스",
     location: "체육관 강당 우1",
     time: "1부 선착순 예약 / 2부 현장대기",
