@@ -853,3 +853,33 @@ footer .footer-small { margin-top: 15px; font: 9px 'Playfair Display', serif; le
   display: block;
   object-fit: contain;
 }
+/* 배치도 내 본관 구역 */
+.floor-main-zone {
+  grid-column: 1 / -1;
+  margin-top: 14px;
+  padding: 14px;
+  border: 1.5px dashed #d6b6a7;
+  border-radius: 14px;
+  background: #fdf8f5;
+}
+
+.floor-main-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #5c1c2a;
+  margin-bottom: 10px;
+}
+
+.floor-main-pins {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .floor-main-pins {
+    grid-template-columns: 1fr;
+  }
+}
+
+
