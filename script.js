@@ -323,7 +323,7 @@ function renderBooths() {
   boothGrid.innerHTML = "";
   boothGrid.append(leftCol, centerCol, rightCol, mainZoneBox);
 
-  // 부스 목록: '무대앞 중앙*' 제외 + 가나다순 정렬 + 메이킹디콘 배치도 동일 꾸미기
+  // 부스 목록: '무대앞 중앙*' 제외 + 가나다순 정렬 + 메이킹디콘 꾸미기
   const sortedListBooths = BOOTHS
     .filter(booth => booth.zone !== "center")
     .sort((a, b) => a.name.localeCompare(b.name, "ko"));
@@ -335,7 +335,7 @@ function renderBooths() {
     item.type = "button";
 
     if (booth.id === 12) {
-      item.className = "booth-pin booth-pin--makingdecon booth-list-item--makingdecon";
+      item.className = "booth-list-item--makingdecon";
       item.innerHTML = `
         <span class="decon-stickers" aria-hidden="true">
           <i class="sticker sticker-tree">🎄</i>
@@ -344,7 +344,6 @@ function renderBooths() {
           <i class="sticker sticker-bot">🤖</i>
         </span>
         <strong>${booth.name}</strong>
-        <small>${booth.club}</small>
       `;
     } else {
       item.textContent = booth.name;
@@ -353,7 +352,6 @@ function renderBooths() {
     item.addEventListener("click", () => openBooth(booth.id));
     boothList.appendChild(item);
   });
-}
 
 
 
