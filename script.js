@@ -45,7 +45,20 @@ const BOOTHS = [
       part2: "2부 · 별도 예약 없이 현장대기 순으로 체험 진행"
     }
   },
-  { id: 13, zone: "right", name: "맛있는생활과학반", club: "강당 우2", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우2", poster: "assets/맛생 1.png" },
+  { id: 13, zone: "right", name: "맛있는생활과학반", club: "강당 우2", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우2", poster: "assets/맛생 1.png",activities: [
+  {
+    name: "과일청",
+    image: "assets/맛생_과일청포스터-1.png"
+  },
+  {
+    name: "천연 항생 물질",
+    image: "assets/맛생_천연 항생 물질 포스터-1.png"
+  },
+  {
+    name: "향균 미스트",
+    image: "assets/맛생_향균미스트포스터-1.png"
+  }
+] },
   { id: 14, zone: "right", name: "과학잡지반", club: "강당 우3",  location: "체육관 강당 우3" , poster: "assets/과학잡지반.png" },
   { id: 15, zone: "right", name: "인간행동과 심리", club: "강당 우4", location: "체육관 강당 우4", poster: "assets/인간행동과 심리 2.png"},
   { id: 16, zone: "right", name: "건강탐구반", club: "강당 우5", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우5",  poster: "assets/건강탐구반 1.png" },
@@ -125,6 +138,58 @@ function openBooth(id) {
 
   if (reservationSection) {
     reservationSection.hidden = Number(id) !== 12;
+  }
+
+  // 맛생 활동별 포스터 표시
+  const existingTasteExtra = modal.querySelector("#tasteScienceExtra");
+
+  if (existingTasteExtra) {
+    existingTasteExtra.remove();
+  }
+
+  if (Array.isArray(booth.activities) && booth.activities.length > 0) {
+    const tasteWrap = document.createElement("div");
+    tasteWrap.id = "tasteScienceExtra";
+    tasteWrap.className = "taste-science-extra";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "활동 알아보기";
+    tasteWrap.appendChild(heading);
+
+    const activityButtons = document.createElement("div");
+    activityButtons.className = "taste-activity-buttons";
+
+    const activityPoster = document.createElement("div");
+    activityPoster.className = "taste-activity-poster";
+
+    booth.activities.forEach(activity => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = activity.name;
+      button.className = "taste-activity-button";
+
+      button.addEventListener("click", () => {
+        activityPoster.innerHTML = "";
+
+        const image = document.createElement("img");
+        image.src = activity.image;
+        image.alt = `${activity.name} 포스터`;
+        image.loading = "lazy";
+
+        activityPoster.appendChild(image);
+      });
+
+      activityButtons.appendChild(button);
+    });
+
+    tasteWrap.appendChild(activityButtons);
+    tasteWrap.appendChild(activityPoster);
+
+    const modalMeta = modal.querySelector("#modalMeta");
+
+    if (modalMeta) {
+      modalMeta.insertAdjacentElement("afterend", tasteWrap);
+    }
   }
 
   // 이전 부스의 추가 정보 제거
