@@ -840,3 +840,16 @@ footer .footer-small { margin-top: 15px; font: 9px 'Playfair Display', serif; le
 .robot-team-media[hidden] {
   display: none;
 }
+/* 부스별 포스터 이미지 */
+.booth-poster {
+  width: 100%;
+  overflow: hidden;
+  background: #f8f5ef;
+}
+
+.booth-poster img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
