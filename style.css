@@ -602,3 +602,20 @@ footer .footer-small { margin-top: 15px; font: 9px 'Playfair Display', serif; le
   }
   .making-decon-teams { grid-template-columns: 1fr; }
 }
+.hero-poster-actions {
+  width: 100%;
+  padding: 18px 0 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-poster-credit {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: #82777a;
+  letter-spacing: 0.02em;
+}
+
