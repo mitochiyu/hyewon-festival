@@ -611,4 +611,24 @@ footer .footer-small { margin-top: 15px; font: 9px 'Playfair Display', serif; le
   color: #82777a;
   letter-spacing: 0.02em;
 }
+/* 버튼과 크레딧 세로 정렬 강제 적용 */
+.hero-poster-actions {
+  width: 100%;
+  padding: 18px 0 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-poster-credit {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: #82777a;
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: nowrap; /* 글자가 중간에 안 끊기게 한 줄로 유지 */
+}
+
 
