@@ -45,7 +45,7 @@ const BOOTHS = [
       part2: "2부 · 별도 예약 없이 현장대기 순으로 체험 진행"
     }
   },
-  { id: 13, zone: "right", name: "맛있는생활과학반", club: "강당 우2", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우2", poster: "assets/맛생 1.png",activities: [
+  { id: 13, zone: "right", name: "맛있는생활과학반", club: "강당 우2", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우2",activities: [
   {
     name: "과일청",
     image: "assets/맛생_과일청포스터-1.png"
@@ -56,7 +56,7 @@ const BOOTHS = [
   },
   {
     name: "향균 미스트",
-    image: "assets/맛생_향균미스트포스터-1.png"
+    image: "assets/맛생_항균미스트포스터-1.png"
   }
 ] },
   { id: 14, zone: "right", name: "과학잡지반", club: "강당 우3",  location: "체육관 강당 우3" , poster: "assets/과학잡지반.png" },
