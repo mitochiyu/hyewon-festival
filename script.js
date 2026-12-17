@@ -93,7 +93,7 @@ function openBooth(id) {
   document.querySelector("#modalMeta").textContent = `${booth.location} · ${booth.time}`;
 
   // 부스별 포스터 표시
-  const posterArea = modal.querySelector(".booth-poster");
+  const posterArea = modal.querySelector("#modalPoster");
 
   if (posterArea) {
     posterArea.innerHTML = "";
