@@ -92,6 +92,23 @@ function openBooth(id) {
   document.querySelector("#modalProgram").textContent = booth.program;
   document.querySelector("#modalMeta").textContent = `${booth.location} · ${booth.time}`;
 
+  // 부스별 포스터 표시
+  const posterArea = modal.querySelector(".booth-poster");
+
+  if (posterArea) {
+    posterArea.innerHTML = "";
+
+    if (booth.poster) {
+      const posterImg = document.createElement("img");
+      posterImg.src = booth.poster;
+      posterImg.alt = `${booth.name} 포스터`;
+      posterImg.loading = "lazy";
+      posterArea.appendChild(posterImg);
+    } else {
+      posterArea.textContent = "등록된 포스터가 없습니다.";
+    }
+  }
+
   // 메이킹디콘 부스에서만 예약 영역 표시
   const reservationSection = modal.querySelector("#decon-reservation");
 
