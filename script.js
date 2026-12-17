@@ -267,23 +267,28 @@ function renderBooths() {
   const rightCol = document.createElement("div");
   rightCol.className = "floor-col floor-right";
 
+  const mainZoneBox = document.createElement("div");
+  mainZoneBox.className = "floor-main-zone";
+  mainZoneBox.innerHTML = `<div class="floor-main-title">본관 (혜원짐 · 미술실)</div><div class="floor-main-pins"></div>`;
+  const mainPinsWrap = mainZoneBox.querySelector(".floor-main-pins");
+
   boothList.innerHTML = "";
 
   BOOTHS.forEach(booth => {
-    // 체육관 배치도에는 본관 부스(zone === "main") 제외하고 표시
-    if (booth.zone !== "main") {
-      const pin = createBoothPin(booth);
+    const pin = createBoothPin(booth);
 
-      if (booth.zone === "stage-left" || booth.zone === "stage-right") {
-        stageRow.appendChild(pin);
-      } else if (booth.zone === "center") {
-        pin.classList.add("center-pin");
-        centerCol.appendChild(pin);
-      } else if (booth.zone === "left") {
-        leftCol.appendChild(pin);
-      } else if (booth.zone === "right") {
-        rightCol.appendChild(pin);
-      }
+    if (booth.zone === "stage-left" || booth.zone === "stage-right") {
+      stageRow.appendChild(pin);
+    } else if (booth.zone === "center") {
+      pin.classList.add("center-pin");
+      centerCol.appendChild(pin);
+    } else if (booth.zone === "left") {
+      leftCol.appendChild(pin);
+    } else if (booth.zone === "right") {
+      rightCol.appendChild(pin);
+    } else if (booth.zone === "main") {
+      pin.classList.add("booth-pin--main");
+      mainPinsWrap.appendChild(pin);
     }
 
     const item = document.createElement("button");
@@ -293,8 +298,7 @@ function renderBooths() {
       item.classList.add("booth-list-item--makingdecon");
     }
 
-    const zoneSuffix = booth.zone === "main" ? ` (${booth.club})` : "";
-    item.textContent = `${String(booth.id).padStart(2, "0")}  ${booth.name}${zoneSuffix}`;
+    item.textContent = `${String(booth.id).padStart(2, "0")}  ${booth.name}`;
     item.addEventListener("click", () => openBooth(booth.id));
 
     boothList.appendChild(item);
@@ -303,8 +307,9 @@ function renderBooths() {
   centerCol.prepend(stageRow);
 
   boothGrid.innerHTML = "";
-  boothGrid.append(leftCol, centerCol, rightCol);
+  boothGrid.append(leftCol, centerCol, rightCol, mainZoneBox);
 }
+
 
 function renderPerformances() {
   const tbody = document.querySelector("#performanceTable");
