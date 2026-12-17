@@ -491,21 +491,46 @@ renderMeal();
 // 메이킹디콘 1부 구글 시트 실시간 선착순 10명 예약 연동
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqzzdD3IcjJidgLf6HHJczsoXXLaucC0yOAQakSdaUX0OXwVDH-dG3buCkshXuwhRuzg/exec";
 
+// 예약 오픈 시간 (한국 시간 2026년 12월 18일 오전 9시)
+const RESERVE_OPEN_TIME = new Date("2026-12-18T09:00:00+09:00").getTime();
+
 const deconReserveForm = document.querySelector("#deconReserveForm");
 const reserveStatusText = document.querySelector("#reserveStatusText");
 const reserveSubmitBtn = document.querySelector("#reserveSubmitBtn");
 const reserveResultEl = document.querySelector("#reserveResult");
 const reserveClosedNotice = document.querySelector("#reserveClosedNotice");
 
+function isBeforeOpenTime() {
+  return Date.now() < RESERVE_OPEN_TIME;
+}
+
+function applyBeforeOpenState() {
+  if (reserveStatusText) {
+    reserveStatusText.innerHTML = `<strong>오전 9시 오픈 예정</strong>`;
+  }
+  if (deconReserveForm) {
+    deconReserveForm.hidden = true;
+  }
+  if (reserveClosedNotice) {
+    reserveClosedNotice.hidden = true;
+  }
+  if (reserveResultEl) {
+    reserveResultEl.hidden = false;
+    reserveResultEl.className = "reserve-result is-error";
+    reserveResultEl.innerHTML = `
+      <strong>지금은 예약 가능 시간이 아닙니다.</strong><br>
+      오늘(12월 18일) 오전 9시부터 선착순 10명 예약이 시작됩니다.
+    `;
+  }
+}
+
 function applyClosedState() {
   if (reserveStatusText) {
     reserveStatusText.innerHTML = `<strong>마감 완료</strong> (10 / 10명)`;
   }
-
   if (deconReserveForm) {
     deconReserveForm.hidden = true;
   }
-
   if (reserveClosedNotice) {
     reserveClosedNotice.hidden = false;
   }
@@ -515,18 +540,25 @@ function applyOpenState(remain) {
   if (reserveStatusText) {
     reserveStatusText.innerHTML = `잔여 인원: <strong>${remain}</strong> / 10명`;
   }
-
   if (deconReserveForm) {
     deconReserveForm.hidden = false;
   }
-
   if (reserveClosedNotice) {
     reserveClosedNotice.hidden = true;
+  }
+  if (reserveResultEl && reserveResultEl.textContent.includes("예약 가능 시간이 아닙니다")) {
+    reserveResultEl.hidden = true;
   }
 }
 
 async function syncSeatStatus() {
   if (!deconReserveForm || !APPS_SCRIPT_URL.startsWith("http")) {
+    return;
+  }
+
+  // 오전 9시 전이면 예약 막기
+  if (isBeforeOpenTime()) {
+    applyBeforeOpenState();
     return;
   }
 
@@ -551,6 +583,12 @@ if (deconReserveForm) {
 
   deconReserveForm.addEventListener("submit", async event => {
     event.preventDefault();
+
+    // 제출 시점에도 오전 9시 전인지 한 번 더 체크
+    if (isBeforeOpenTime()) {
+      applyBeforeOpenState();
+      return;
+    }
 
     const studentId = document.querySelector("#resStudentId").value.trim();
     const name = document.querySelector("#resName").value.trim();
@@ -584,7 +622,6 @@ if (deconReserveForm) {
 
         reserveResultEl.hidden = false;
         reserveResultEl.className = "reserve-result is-success";
-
         reserveResultEl.innerHTML = `
           <strong>예약 완료! (${data.order}번째 / 10명)</strong><br>
           ${studentId} ${name}님, 1부 예약이 접수되었습니다.
@@ -595,27 +632,24 @@ if (deconReserveForm) {
         } else {
           applyOpenState(data.remain);
         }
-
       } else if (data.reason === "closed") {
         applyClosedState();
-
       } else if (data.reason === "duplicate") {
         reserveResultEl.hidden = false;
         reserveResultEl.className = "reserve-result is-error";
         reserveResultEl.textContent = `학번 ${studentId}님은 이미 1부 예약이 완료되었습니다.`;
       }
-
     } catch {
       reserveResultEl.hidden = false;
       reserveResultEl.className = "reserve-result is-error";
       reserveResultEl.textContent = "일시적인 연결 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
-
     } finally {
       reserveSubmitBtn.disabled = false;
       reserveSubmitBtn.textContent = "1부 예약 신청하기";
     }
   });
 }
+
 // 체육관 / 콘서트홀 좌석 배치도 탭 전환
 document.addEventListener("click", (event) => {
   const tab = event.target.closest(".seating-tab");
