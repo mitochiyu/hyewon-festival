@@ -7,7 +7,6 @@
 const BOOTHS = [
   // 무대 바로 아래
   { id: 1, zone: "stage-left", name: "배드민턴 A반", club: "무대 좌", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 왼쪽", time: "운영 시간 추후 안내" },
-  { id: 2, zone: "stage-right", name: "배드민턴 B반", club: "무대 우", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대 오른쪽", time: "운영 시간 추후 안내" },
   { id: 3, zone: "center", name: "무대앞 중앙*", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대앞 중앙", time: "운영 시간 추후 안내" },
 
   // 강당 좌1 ~ 좌8
@@ -51,7 +50,12 @@ const BOOTHS = [
   { id: 15, zone: "right", name: "인간행동과 심리", club: "강당 우4", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우4", time: "운영 시간 추후 안내" },
   { id: 16, zone: "right", name: "건강탐구반", club: "강당 우5", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우5", time: "운영 시간 추후 안내" },
   { id: 17, zone: "right", name: "자연사랑반", club: "강당 우6", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우6", time: "운영 시간 추후 안내" },
-  { id: 18, zone: "right", name: "학부모회", club: "강당 우7", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우7", time: "운영 시간 추후 안내" }
+  { id: 18, zone: "right", name: "학부모회", club: "강당 우7", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 우7", time: "운영 시간 추후 안내" },
+
+  // 본관 부스 3개소
+  { id: 19, zone: "main", name: "배드민턴B반", club: "본관 · 혜원짐", program: "배드민턴B반 체험 및 전시 부스", location: "본관 · 혜원짐", time: "운영 시간 추후 안내" },
+  { id: 20, zone: "main", name: "탁구반", club: "본관 · 혜원짐", program: "탁구반 체험 및 전시 부스", location: "본관 · 혜원짐", time: "운영 시간 추후 안내" },
+  { id: 21, zone: "main", name: "미술반", club: "본관 · 미술실", program: "미술반 작품 전시 및 체험 부스", location: "본관 · 미술실", time: "운영 시간 추후 안내" }
 ];
 
 const PERFORMANCES = [
