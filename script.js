@@ -10,14 +10,14 @@ const BOOTHS = [
   { id: 3, zone: "center", name: "무대앞 중앙*", program: "운영 프로그램을 입력해 주세요.", location: "체육관 무대앞 중앙", time: "운영 시간 추후 안내" },
 
   // 강당 좌1 ~ 좌8
-  { id: 4, zone: "left", name: "시네마토크반", club: "강당 좌1", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌1", time: "운영 시간 추후 안내" },
-  { id: 5, zone: "left", name: "수학탐구반", club: "강당 좌2", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌2", time: "운영 시간 추후 안내" },
-  { id: 6, zone: "left", name: "사람심리연구반", club: "강당 좌3", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌3", time: "운영 시간 추후 안내" },
-  { id: 7, zone: "left", name: "화생방", club: "강당 좌4", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌4", time: "운영 시간 추후 안내" },
-  { id: 8, zone: "left", name: "교지편집반", club: "강당 좌5", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌5", time: "운영 시간 추후 안내" },
-  { id: 9, zone: "left", name: "경영동아리 윤슬", club: "강당 좌6", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌6", time: "운영 시간 추후 안내" },
-  { id: 10, zone: "left", name: "문헌정보반_미서당", club: "강당 좌7", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌7", time: "운영 시간 추후 안내" },
-  { id: 11, zone: "left", name: "보드게임제작반", club: "강당 좌8", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌8", time: "운영 시간 추후 안내" },
+  { id: 4, zone: "left", name: "시네마토크반", club: "강당 좌1", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌1", time: "운영 시간 추후 안내",  },
+  { id: 5, zone: "left", name: "수학탐구반", club: "강당 좌2", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌2", time: "운영 시간 추후 안내", poster: "수학탐구반.png"},
+  { id: 6, zone: "left", name: "사람심리연구반", club: "강당 좌3", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌3", time: "운영 시간 추후 안내",poster: "사람심리.png"},
+  { id: 7, zone: "left", name: "화생방", club: "강당 좌4", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌4", time: "운영 시간 추후 안내" , poster: "화생방 1.png" },
+  { id: 8, zone: "left", name: "교지편집반", club: "강당 좌5", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌5", time: "운영 시간 추후 안내" , poster: "교지편집반.jpeg"},
+  { id: 9, zone: "left", name: "경영동아리 윤슬", club: "강당 좌6", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌6", time: "운영 시간 추후 안내", poster: "경영동아리 윤슬.png" },
+  { id: 10, zone: "left", name: "문헌정보반_미서당", club: "강당 좌7", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌7", time: "운영 시간 추후 안내" , poster: "미서당.png" },
+  { id: 11, zone: "left", name: "보드게임제작반", club: "강당 좌8", program: "운영 프로그램을 입력해 주세요.", location: "체육관 강당 좌8", time: "운영 시간 추후 안내" , poster: "보드게임제작반.png" },
 
   // 강당 우1 ~ 우7
   {
