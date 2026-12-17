@@ -1008,11 +1008,13 @@ footer .footer-small { margin-top: 15px; font: 9px 'Playfair Display', serif; le
 .booth-list .booth-list-item--makingdecon {
   position: relative;
   overflow: visible;
-  background: linear-gradient(155deg, #fffaf6 0%, #f8e5d8 100%);
-  border: 1.8px solid #8c3b4a;
-  box-shadow: 0 6px 16px rgba(92, 28, 42, 0.14);
-  padding: 12px 10px;
   text-align: center;
+}
+
+.booth-list .booth-list-item--makingdecon strong {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--wine);
 }
 
 .booth-list .booth-list-item--makingdecon:hover {
