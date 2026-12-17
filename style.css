@@ -225,19 +225,12 @@ footer .footer-small { margin-top: 15px; font: 9px 'Playfair Display', serif; le
 }
 .modal h2 { color: var(--wine); font-size: 25px; }
 .modal-club { margin: 5px 0 16px; color: var(--muted); font-size: 12px; }
-.poster-placeholder {
+.poster-placeholder img {
+  display: block;
   width: 100%;
   max-height: 420px;
-  min-height: 0;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 20px;
-  border: 1px dashed #cbb6a7;
-  background: var(--cream);
-  color: #9c8379;
+  height: auto;
+  object-fit: contain;
 }
 
 /* 체육관 실제 배치도 레이아웃 */
