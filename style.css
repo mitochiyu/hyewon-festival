@@ -998,6 +998,14 @@ footer .footer-small { margin-top: 15px; font: 9px 'Playfair Display', serif; le
 
   .concert-shell { padding: 14px 10px; }
 }
+.seating-panel {
+  display: block;
+}
+
+.seating-panel[hidden] {
+  display: none !important;
+}
+
 
 
 
