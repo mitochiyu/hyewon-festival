@@ -537,3 +537,22 @@ if (deconReserveForm) {
     }
   });
 }
+// 체육관 / 콘서트홀 좌석 배치도 탭 전환
+document.addEventListener("click", (event) => {
+  const tab = event.target.closest(".seating-tab");
+  if (!tab) return;
+
+  const targetId = tab.dataset.seatingTarget;
+  if (!targetId) return;
+
+  document.querySelectorAll(".seating-tab").forEach((btn) => {
+    const isActive = btn === tab;
+    btn.classList.toggle("is-active", isActive);
+    btn.setAttribute("aria-selected", String(isActive));
+  });
+
+  document.querySelectorAll(".seating-panel").forEach((panel) => {
+    panel.hidden = panel.id !== targetId;
+  });
+});
+
