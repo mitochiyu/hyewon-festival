@@ -974,4 +974,16 @@ footer .footer-small { margin-top: 15px; font: 9px 'Playfair Display', serif; le
   letter-spacing: 0.02em;
 }
 
+.poster-pdf-link {
+  display: block;
+  margin: 16px auto;
+  color: #542b3a;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
 
+.poster-pdf-link:hover {
+  text-decoration: underline;
+}
