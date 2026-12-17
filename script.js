@@ -270,17 +270,20 @@ function renderBooths() {
   boothList.innerHTML = "";
 
   BOOTHS.forEach(booth => {
-    const pin = createBoothPin(booth);
+    // 체육관 배치도에는 본관 부스(zone === "main") 제외하고 표시
+    if (booth.zone !== "main") {
+      const pin = createBoothPin(booth);
 
-    if (booth.zone === "stage-left" || booth.zone === "stage-right") {
-      stageRow.appendChild(pin);
-    } else if (booth.zone === "center") {
-      pin.classList.add("center-pin");
-      centerCol.appendChild(pin);
-    } else if (booth.zone === "left") {
-      leftCol.appendChild(pin);
-    } else if (booth.zone === "right") {
-      rightCol.appendChild(pin);
+      if (booth.zone === "stage-left" || booth.zone === "stage-right") {
+        stageRow.appendChild(pin);
+      } else if (booth.zone === "center") {
+        pin.classList.add("center-pin");
+        centerCol.appendChild(pin);
+      } else if (booth.zone === "left") {
+        leftCol.appendChild(pin);
+      } else if (booth.zone === "right") {
+        rightCol.appendChild(pin);
+      }
     }
 
     const item = document.createElement("button");
@@ -290,7 +293,8 @@ function renderBooths() {
       item.classList.add("booth-list-item--makingdecon");
     }
 
-    item.textContent = `${String(booth.id).padStart(2, "0")}  ${booth.name}`;
+    const zoneSuffix = booth.zone === "main" ? ` (${booth.club})` : "";
+    item.textContent = `${String(booth.id).padStart(2, "0")}  ${booth.name}${zoneSuffix}`;
     item.addEventListener("click", () => openBooth(booth.id));
 
     boothList.appendChild(item);
